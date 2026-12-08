@@ -84,7 +84,7 @@ const CertificateCard = ({ cert, index, onPreview }) => {
       {/* Certificate Image */}
       <div
         onClick={() => onPreview(cert)}
-        className="relative h-52 w-full bg-gray-900 overflow-hidden cursor-pointer border-b border-white/10"
+        className="relative h-48 w-full bg-gray-900 overflow-hidden cursor-pointer border-b border-white/10"
       >
         <img
           src={cert.image}
@@ -159,28 +159,28 @@ export default function Certificates() {
   return (
     <section
       id="certificates"
-      className="relative w-full py-28 px-6 md:px-12 bg-[#07080C] text-white border-t border-white/10 overflow-hidden"
+      className="relative w-full py-24 bg-[#07080C] text-white border-t border-white/10 overflow-hidden"
     >
-      <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[480px] h-[480px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="page-container relative z-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-4">
           <div>
-            <span className="font-mono-code text-xs font-bold uppercase tracking-widest text-purple-400">
+            <span className="font-mono-code text-xs font-semibold uppercase tracking-widest text-purple-400">
               Verified Credentials & Training
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold mt-2 tracking-tight text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1.5 tracking-tight text-white">
               Licenses & <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">Certifications</span>
             </h2>
           </div>
-          <p className="text-gray-400 text-sm sm:text-base max-w-md">
+          <p className="text-gray-400 text-sm max-w-md">
             Industry credentials across Agile Project Management, Business Analysis, AI, Data Engineering, and Security.
           </p>
         </div>
 
         {/* 3-Column Responsive Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {certificatesData.map((cert, index) => (
             <CertificateCard
               key={index}

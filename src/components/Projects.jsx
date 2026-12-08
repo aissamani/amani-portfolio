@@ -39,7 +39,7 @@ export const projectsData = [
     category: "Business Intelligence & Data Engineering",
     title: "Global Supply Chain & Logistics Control Tower",
     shortDescription:
-      "An end-to-end Business Intelligence platform processing 180,500+ global shipment records into a MySQL Star Schema via an automated Python ETL pipeline, visualized through a 10-widget interactive Apache Superset dashboard to pinpoint SLA bottlenecks and freight spend inefficiencies.",
+      "End-to-end BI warehouse processing 180,500+ global shipments into a MySQL Star Schema via Python ETL, visualized across a 3-tab Apache Superset control tower to expose SLA bottlenecks.",
     tags: ["Python (Pandas)", "MySQL 8.0", "Star Schema", "Apache Superset", "Docker", "SQL Optimization"],
     img: d1Img,
     github: "https://github.com/aissamani/logistics-analysis",
@@ -121,7 +121,7 @@ export const projectsData = [
     category: "Operations Research & 3D WebGL Digital Twin",
     title: "CampusTwin 3D: Hybrid Discrete-Event Simulation & Real-Time WebGL Digital Twin",
     shortDescription:
-      "An end-to-end stochastic simulation and zero-backend 3D WebGL digital twin of a 23-zone university faculty campus. Engineered from first principles in Python (custom Park–Miller PRNG, SimPy, RK4 CO₂ ODE, Petri nets, and queueing networks) and rendered in real time at 60 FPS with Three.js and Chart.js across 120 Monte Carlo experimental runs.",
+      "Stochastic discrete-event simulation and zero-backend 3D WebGL digital twin of a 23-zone faculty campus built in Python, SimPy, and Three.js across 120 Monte Carlo runs.",
     tags: ["Discrete-Event Simulation", "Python / SimPy", "Three.js / WebGL", "Operations Research", "Mathematical Modeling"],
     img: msImg,
     github: "https://github.com/aissamani/faculty-campus-simulation",
@@ -222,7 +222,7 @@ export const projectsData = [
     category: "Flagship UI/UX Product Design & Full Video Case Study",
     title: "Edu+ — Unified Student Learning & Career Readiness Platform",
     shortDescription:
-      "My largest end-to-end UI/UX product design project, complete with a full video presentation. Designed a cohesive multi-role learning management and career mentorship ecosystem connecting students, instructors, and recruiters through intuitive workflows and a modular design system.",
+      "Flagship end-to-end UI/UX product design and full video walkthrough for a unified student learning, mentorship, and career readiness ecosystem.",
     tags: ["UI/UX Design", "Design System", "Figma Prototyping", "User Research", "Video Case Study", "LMS Architecture"],
     img: eduImg,
     github: null,
@@ -282,7 +282,7 @@ export const projectsData = [
     category: "Artificial Intelligence & Interactive Algorithms",
     title: "AI Decision Algorithms Visualizer",
     shortDescription:
-      "Built an interactive simulation to visualize how AI agents explore state spaces and find optimal paths, implementing core search and adversarial decision algorithms including A* (A-Star), Breadth-First Search (BFS), and Minimax in real time.",
+      "Interactive browser sandbox visualizing how AI agents explore state spaces and optimize decisions in real time using A*, Breadth-First Search (BFS), and Minimax.",
     tags: ["React.js", "Algorithms", "A* & BFS", "Minimax", "Python"],
     img: minmaxImg,
     github: "https://github.com/aissamani/my-website",
@@ -343,7 +343,7 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
     <div className="min-h-screen w-full bg-white text-gray-900">
       {/* Top Sticky Bar */}
       <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-xl border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="page-container py-4 flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={onBack}
             className="inline-flex items-center gap-2 text-sm font-bold text-gray-700 hover:text-purple-600 transition"
@@ -378,21 +378,21 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
       </header>
 
       {/* Dark Hero Header */}
-      <section className="w-full bg-[#07080C] text-white py-16 md:py-24 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
+      <section className="w-full bg-[#07080C] text-white py-16 md:py-20">
+        <div className="page-container">
           <span className={`inline-block px-3.5 py-1 rounded-full font-mono-code text-xs font-bold uppercase tracking-widest border mb-5 ${project.badgeColor}`}>
             Project {project.number} • {project.category}
           </span>
 
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight max-w-5xl mb-6">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight max-w-4xl mb-6">
             {project.title}
           </h1>
 
-          <p className="text-base sm:text-xl text-gray-300 leading-relaxed max-w-4xl mb-8">
+          <p className="text-base sm:text-lg text-gray-300 leading-relaxed max-w-3xl mb-8">
             {project.shortDescription}
           </p>
 
-          <div className="flex flex-wrap gap-2.5 mb-12">
+          <div className="flex flex-wrap gap-2 mb-10">
             {project.tags.map((tag, i) => (
               <span
                 key={i}
@@ -407,12 +407,12 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
           {project.dashboardTabs && activeDashboard ? (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {project.dashboardTabs.map((tab, idx) => (
                     <button
                       key={tab.id}
                       onClick={() => setSelectedDashTab(idx)}
-                      className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+                      className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
                         selectedDashTab === idx
                           ? project.activeTabStyle || "bg-purple-500 text-white shadow-lg"
                           : "bg-white/10 text-gray-300 hover:bg-white/20"
@@ -436,7 +436,7 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
                 <img
                   src={activeDashboard.image}
                   alt={activeDashboard.name}
-                  className="w-full max-h-[600px] object-contain bg-[#0D1017]"
+                  className="w-full max-h-[560px] object-contain bg-[#0D1017]"
                 />
                 <div className="p-5 bg-gray-900/95 border-t border-white/10 text-sm text-gray-300 leading-relaxed">
                   <strong className="text-white">{activeDashboard.name}:</strong> {activeDashboard.summary}
@@ -453,7 +453,7 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
               <img
                 src={project.img}
                 alt={project.title}
-                className="w-full max-h-[600px] object-cover"
+                className="w-full max-h-[560px] object-cover"
               />
             </div>
           )}
@@ -461,12 +461,12 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
       </section>
 
       {/* Key Metrics Bar */}
-      <section className="w-full bg-gray-50 border-b border-gray-200 py-10 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="w-full bg-gray-50 border-b border-gray-200 py-10">
+        <div className="page-container grid grid-cols-2 lg:grid-cols-4 gap-5">
           {project.metrics.map((m, i) => (
-            <div key={i} className="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-sm">
+            <div key={i} className="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm">
               <div className="text-xs font-bold uppercase tracking-wider text-gray-400">{m.label}</div>
-              <div className="font-display text-3xl font-extrabold text-gray-900 mt-1">{m.value}</div>
+              <div className="font-display text-2xl sm:text-3xl font-bold text-gray-900 mt-1">{m.value}</div>
               <div className="text-xs text-gray-500 mt-1">{m.detail}</div>
             </div>
           ))}
@@ -474,21 +474,21 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
       </section>
 
       {/* Case Study Body */}
-      <article className="max-w-7xl mx-auto px-6 md:px-12 py-16 space-y-16">
+      <article className="page-container py-16 space-y-16">
         {/* 1. Context */}
         <section className="grid lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4">
-            <h2 className="font-display text-2xl font-extrabold text-gray-900 flex items-center gap-2.5">
+            <h2 className="font-display text-2xl font-bold text-gray-900 flex items-center gap-2.5">
               <Layers size={22} className="text-purple-600" /> 1. Context & Problem
             </h2>
             <p className="text-sm text-gray-500 mt-1">Why this project was created</p>
           </div>
           <div className="lg:col-span-8 space-y-4">
-            <p className="text-base md:text-lg text-gray-700 leading-relaxed">{project.caseStudy.context}</p>
+            <p className="text-base text-gray-700 leading-relaxed">{project.caseStudy.context}</p>
             {project.caseStudy.objectives && (
               <ul className="space-y-2.5 pt-2">
                 {project.caseStudy.objectives.map((obj, i) => (
-                  <li key={i} className="flex items-start gap-3 text-gray-700">
+                  <li key={i} className="flex items-start gap-3 text-gray-700 text-sm sm:text-base">
                     <span className="mt-1 w-5 h-5 rounded-full bg-purple-100 text-purple-700 text-xs font-bold flex items-center justify-center shrink-0">
                       {i + 1}
                     </span>
@@ -505,7 +505,7 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
         {/* 2. Architecture */}
         <section>
           <div className="mb-8">
-            <h2 className="font-display text-2xl font-extrabold text-gray-900 flex items-center gap-2.5">
+            <h2 className="font-display text-2xl font-bold text-gray-900 flex items-center gap-2.5">
               <Cpu size={22} className="text-purple-600" /> 2. System Architecture & Structure
             </h2>
           </div>
@@ -525,7 +525,7 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
             <hr className="border-gray-200" />
             <section>
               <div className="mb-6">
-                <h2 className="font-display text-2xl font-extrabold text-gray-900 flex items-center gap-2.5">
+                <h2 className="font-display text-2xl font-bold text-gray-900 flex items-center gap-2.5">
                   <Calendar size={22} className="text-purple-600" /> 3. Execution Gantt Timeline & Resources
                 </h2>
               </div>
@@ -582,7 +582,7 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
         {/* Approach */}
         <section className="grid lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4">
-            <h2 className="font-display text-2xl font-extrabold text-gray-900 flex items-center gap-2.5">
+            <h2 className="font-display text-2xl font-bold text-gray-900 flex items-center gap-2.5">
               <Sparkles size={22} className="text-purple-600" /> Methodology & Approach
             </h2>
           </div>
@@ -592,7 +592,7 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
                 <span className="w-7 h-7 rounded-full bg-gray-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                   {i + 1}
                 </span>
-                <p className="text-gray-700 leading-relaxed">{step}</p>
+                <p className="text-gray-700 text-sm sm:text-base leading-relaxed">{step}</p>
               </div>
             ))}
           </div>
@@ -603,7 +603,7 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
         {/* Key Results */}
         <section>
           <div className="mb-8">
-            <h2 className="font-display text-2xl font-extrabold text-gray-900 flex items-center gap-2.5">
+            <h2 className="font-display text-2xl font-bold text-gray-900 flex items-center gap-2.5">
               <BarChart3 size={22} className="text-emerald-600" /> Key Results & Outcomes
             </h2>
           </div>
@@ -614,7 +614,7 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
                 className="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex items-start gap-3.5"
               >
                 <CheckCircle2 size={20} className="text-emerald-600 shrink-0 mt-0.5" />
-                <p className="text-gray-800 leading-relaxed font-medium">{res}</p>
+                <p className="text-gray-800 text-sm sm:text-base leading-relaxed font-medium">{res}</p>
               </div>
             ))}
           </div>
@@ -623,7 +623,7 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
         {/* Key Takeaways */}
         <section className="p-8 md:p-10 rounded-3xl bg-[#07080C] text-white">
           <h2 className="font-display text-xl font-bold mb-4">Key Takeaways</h2>
-          <ul className="space-y-3 text-gray-300">
+          <ul className="space-y-3 text-gray-300 text-sm sm:text-base">
             {project.caseStudy.takeaways.map((item, i) => (
               <li key={i} className="flex items-start gap-3">
                 <span className="text-purple-400 font-bold">→</span>
@@ -655,146 +655,157 @@ export function ProjectCaseStudyPage({ project, onBack, onSwitchProject }) {
 }
 
 /* =========================================================
-   MAIN HOME SECTION: MY PROJECTS (SUBTLE GLASS FINISH)
+   MAIN HOME SECTION: MY PROJECTS (2-COLUMN GRID)
    ========================================================= */
 export default function Projects({ onOpenProject }) {
   return (
-    <section id="projects" className="w-full bg-[#07080C] text-white py-28 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto">
+    <section id="projects" className="w-full bg-[#07080C] text-white py-24">
+      <div className="page-container">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6"
+          className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4"
         >
           <div>
-            <span className="font-mono-code text-xs font-bold uppercase tracking-widest text-purple-400">
-              Engineering, Simulation & Flagship Product Design
+            <span className="font-mono-code text-xs font-semibold uppercase tracking-widest text-purple-400">
+              Engineering, Simulation & Product Design
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold mt-2 tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1.5 tracking-tight">
               My <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Projects</span>
             </h2>
           </div>
-          <p className="text-gray-400 max-w-md text-sm sm:text-base">
-            Open any project to explore its full architecture, multi-tab dashboards, simulation metrics, and video walkthroughs.
+          <p className="text-gray-400 max-w-md text-sm">
+            Click any project card to open its full case study, interactive multi-tab dashboards, and architecture.
           </p>
         </motion.div>
 
-        {/* Projects Stack */}
-        <div className="space-y-14">
+        {/* 2-Column Grid (2 Cards per Row) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projectsData.map((project, index) => (
-            <motion.div
+            <motion.article
               key={project.id}
-              initial={{ opacity: 0, y: 36 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6, delay: index * 0.06 }}
-              className="group relative rounded-3xl bg-[#0E111A] border border-white/10 hover:border-white/20 p-6 sm:p-10 lg:p-12 transition-colors duration-500 overflow-hidden"
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.06 }}
+              whileHover={{ y: -5 }}
+              className="group relative rounded-2xl bg-[#0E111A] border border-white/10 hover:border-white/25 overflow-hidden shadow-xl transition-all duration-300 flex flex-col"
             >
               {/* Subtle Glass Edge Glint */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.025] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.025] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none z-20" />
 
-              <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
-                {/* Visual Preview (7 Cols) */}
-                <div
-                  onClick={() => onOpenProject(project.id)}
-                  className="lg:col-span-7 cursor-pointer relative rounded-2xl overflow-hidden border border-white/10 bg-gray-900 shadow-2xl"
-                >
-                  <div className="h-8 bg-gray-800/90 flex items-center justify-between px-4">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
-                    </div>
-                    <span className="font-mono-code text-[11px] text-gray-400 group-hover:text-white transition">
-                      View Full Project Details →
-                    </span>
+              {/* Top Browser Window Preview */}
+              <div
+                onClick={() => onOpenProject(project.id)}
+                className="cursor-pointer relative border-b border-white/10 bg-gray-900"
+              >
+                <div className="h-7 bg-gray-800/90 flex items-center justify-between px-3.5">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-2 h-2 rounded-full bg-red-500" />
+                    <div className="w-2 h-2 rounded-full bg-yellow-500" />
+                    <div className="w-2 h-2 rounded-full bg-green-500" />
                   </div>
-                  <div className="overflow-hidden">
-                    <img
-                      src={project.img}
-                      alt={project.title}
-                      className="w-full h-auto object-cover group-hover:scale-103 transition-transform duration-700"
-                    />
-                  </div>
+                  <span className="font-mono-code text-[10px] text-gray-400 group-hover:text-white transition">
+                    Open Case Study →
+                  </span>
                 </div>
 
-                {/* Details & Metrics (5 Cols) */}
-                <div className="lg:col-span-5 space-y-6">
-                  <div>
-                    <span className={`inline-block px-3 py-1 rounded-full font-mono-code text-xs font-bold uppercase tracking-wider border ${project.badgeColor}`}>
-                      {project.number} • {project.category}
-                    </span>
-                    <h3
-                      onClick={() => onOpenProject(project.id)}
-                      className="font-display text-2xl sm:text-3xl font-extrabold text-white mt-3 leading-snug cursor-pointer hover:text-purple-300 transition-colors"
-                    >
-                      {project.title}
-                    </h3>
-                  </div>
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#0A0D14]">
+                  <img
+                    src={project.img}
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+              </div>
 
-                  <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+              {/* Card Body */}
+              <div className="p-6 flex-grow flex flex-col justify-between gap-5 relative z-10">
+                <div className="space-y-3">
+                  <span
+                    className={`inline-block px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-semibold uppercase tracking-wider border ${project.badgeColor}`}
+                  >
+                    {project.number} • {project.category}
+                  </span>
+
+                  <h3
+                    onClick={() => onOpenProject(project.id)}
+                    className="font-display text-xl font-bold text-white leading-snug cursor-pointer hover:text-purple-300 transition-colors"
+                  >
+                    {project.title}
+                  </h3>
+
+                  <p className="text-gray-400 text-sm leading-relaxed">
                     {project.shortDescription}
                   </p>
+                </div>
 
-                  {/* Mini 2x2 KPI Grid */}
-                  <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-4">
+                  {/* Compact 2-Column KPI Strip */}
+                  <div className="grid grid-cols-2 gap-2.5">
                     {project.metrics.slice(0, 2).map((m, idx) => (
-                      <div key={idx} className="p-3.5 rounded-xl bg-white/[0.04] border border-white/10">
-                        <div className="font-display text-lg font-extrabold text-white">{m.value}</div>
+                      <div key={idx} className="px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10">
+                        <div className="font-display text-sm font-bold text-white">{m.value}</div>
                         <div className="text-[11px] text-gray-400">{m.label}</div>
                       </div>
                     ))}
                   </div>
 
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag, i) => (
+                  {/* Tech Tags */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.slice(0, 4).map((tag, i) => (
                       <span
                         key={i}
-                        className="px-3 py-1 text-xs font-medium rounded-full bg-white/[0.04] text-gray-300 border border-white/10"
+                        className="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-white/[0.04] text-gray-300 border border-white/10"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  {/* Actions */}
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                  {/* Action Buttons */}
+                  <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
                     <button
                       onClick={() => onOpenProject(project.id)}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-gray-950 font-bold text-sm hover:bg-purple-400 hover:text-white transition-all shadow-lg"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-gray-950 font-bold text-xs hover:bg-purple-400 hover:text-white transition-all shadow-sm"
                     >
-                      Explore Project <ArrowRight size={16} />
+                      Explore Project <ArrowRight size={14} />
                     </button>
 
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-white/10 text-white text-sm font-semibold hover:bg-white/20 transition"
-                      >
-                        {project.id === "edu-plus-platform" ? <Play size={15} fill="currentColor" /> : <ExternalLink size={16} />}
-                        {project.demoLabel || "Live Demo"}
-                      </a>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white/10 text-white text-xs font-semibold hover:bg-white/20 transition"
+                        >
+                          {project.id === "edu-plus-platform" ? (
+                            <Play size={12} fill="currentColor" />
+                          ) : (
+                            <ExternalLink size={12} />
+                          )}
+                          {project.id === "edu-plus-platform" ? "Video" : "Demo"}
+                        </a>
+                      )}
 
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-white/10 text-white text-sm font-semibold hover:bg-white/20 transition"
-                      >
-                        <Github size={16} /> Code
-                      </a>
-                    )}
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-full bg-white/10 text-white text-xs font-semibold hover:bg-white/20 transition"
+                        >
+                          <Github size={12} /> Code
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
