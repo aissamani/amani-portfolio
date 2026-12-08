@@ -45,22 +45,22 @@ export default function Designs() {
   return (
     <section
       id="designs"
-      className="relative w-full py-28 px-6 md:px-12 bg-[#07080C] text-white border-t border-white/10 overflow-hidden"
+      className="relative w-full py-24 bg-[#07080C] text-white border-t border-white/10 overflow-hidden"
     >
       {/* Subtle Ambient Glow */}
       <div className="absolute top-1/3 right-0 w-[450px] h-[450px] bg-pink-600/10 rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="page-container relative z-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-6">
           <div>
-            <span className="font-mono-code text-xs font-bold uppercase tracking-widest text-pink-400">
+            <span className="font-mono-code text-xs font-semibold uppercase tracking-widest text-pink-400">
               Visual Craft & Product Interfaces
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold mt-2 tracking-tight text-white">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1.5 tracking-tight text-white">
               My <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400">UI/UX Projects</span>
             </h2>
-            <p className="text-gray-400 text-sm sm:text-base mt-2 max-w-xl">
+            <p className="text-gray-400 text-sm mt-2 max-w-lg">
               Mobile and web interface explorations—see <strong className="text-white">Edu+</strong> in My Projects above for my flagship full-video LMS case study.
             </p>
           </div>
@@ -69,18 +69,18 @@ export default function Designs() {
             href="https://www.behance.net/amaniaissaoui"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 border border-white/15 text-white text-sm font-bold hover:bg-pink-500 hover:border-pink-500 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/15 text-white text-xs sm:text-sm font-bold hover:bg-pink-500 hover:border-pink-500 transition-colors shrink-0"
           >
-            Full Behance Portfolio <ArrowUpRight size={17} />
+            Full Behance Portfolio <ArrowUpRight size={16} />
           </a>
         </div>
 
-        {/* Clean 3-Column Dark Editorial Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* 3-Column Dark Editorial Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
           {designs.map((item, idx) => (
             <motion.article
               key={item.number}
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
@@ -104,14 +104,14 @@ export default function Designs() {
                 </button>
               </div>
 
-              {/* Clean Text Body Below Image */}
+              {/* Text Body Below Image */}
               <div className="p-6 flex-grow flex flex-col justify-between gap-5">
                 <div>
                   <span className="font-mono-code text-[11px] font-bold uppercase tracking-wider text-pink-400">
                     {item.number} • {item.category}
                   </span>
 
-                  <h3 className="font-display text-xl font-extrabold text-white mt-2 group-hover:text-pink-300 transition-colors">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-white mt-2 group-hover:text-pink-300 transition-colors">
                     {item.title}
                   </h3>
 
