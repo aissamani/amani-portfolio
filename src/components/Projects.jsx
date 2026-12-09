@@ -219,7 +219,7 @@ export const projectsData = [
   {
     id: "edu-plus-platform",
     number: "03",
-    category: "Flagship UI/UX Product Design & Full Video Case Study",
+    category: "Flagship UI/UX Product Design ",
     title: "Edu+ — Unified Student Learning & Career Readiness Platform",
     shortDescription:
       "Flagship end-to-end UI/UX product design and full video walkthrough for a unified student learning, mentorship, and career readiness ecosystem.",

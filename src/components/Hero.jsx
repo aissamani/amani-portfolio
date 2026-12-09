@@ -183,17 +183,18 @@ export default function Hero() {
             className="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 text-purple-300 font-mono-code text-[11px] tracking-wider uppercase mb-5"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            CS Engineering Student • Portfolio 2026
+            CS Engineering Student • UI/UX Designer 
           </motion.div>
 
           <motion.h1
             variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}
             className="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.08] tracking-tight mb-5"
           >
-            Hi, I’m{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-amber-300">
-              Amani Aissaoui
-            </span>
+            
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-amber-300">Amani</span>
+  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-amber-300">
+    Aissaoui
+  </span>
           </motion.h1>
 
           <motion.p
