@@ -1,18 +1,1892 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Amani Aissaoui — Data, Simulation & UI/UX Design</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AMANI.EXE — Interactive Pixel & Creative Engineering Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky-top: #3b9ae1;
+    --sky-mid: #7ec8f8;
+    --sky-light: #dff3ff;
+    --cream-bg: #f6f3ff;
+    --lavender-card: #ebe4ff;
+    --twilight-indigo: #1b143b;
+    --deep-space: #0f0c24;
+    --hot-pink: #ff3e9d;
+    --cyan-glow: #19e6ff;
+    --mint-neon: #2ef2b8;
+    --sun-gold: #ffd447;
+    --violet-neon: #9b6dff;
+  }
+
+  * {
+    box-sizing: border-box;
+    image-rendering: pixelated;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--cream-bg);
+    color: #161130;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    overflow-x: hidden;
+  }
+
+  .font-pixel-title { font-family: 'Press Start 2P', cursive; }
+  .font-pixel-ui { font-family: 'Silkscreen', cursive; }
+  .font-pixel-body { font-family: 'VT323', monospace; }
+
+  /* Crisp 8-bit stepped pixel borders */
+  .pixel-box {
+    position: relative;
+    border: 4px solid #161130;
+    box-shadow:
+      inset -4px -4px 0px rgba(22, 17, 48, 0.16),
+      inset 4px 4px 0px rgba(255, 255, 255, 0.45),
+      6px 6px 0px #161130;
+  }
+
+  .pixel-btn {
+    border: 3px solid #161130;
+    box-shadow:
+      inset -3px -3px 0px rgba(22, 17, 48, 0.22),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.4),
+      4px 4px 0px #161130;
+    transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), filter 0.12s;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pixel-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow:
+      inset -3px -3px 0px rgba(22, 17, 48, 0.22),
+      inset 3px 3px 0px rgba(255, 255, 255, 0.5),
+      6px 6px 0px #161130;
+    filter: brightness(1.05);
+  }
+
+  .pixel-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow:
+      inset 2px 2px 0px rgba(22, 17, 48, 0.3),
+      1px 1px 0px #161130;
+  }
+
+  /* Retro scrollbar */
+  .pixel-scroll::-webkit-scrollbar { width: 12px; }
+  .pixel-scroll::-webkit-scrollbar-track { background: #dfd6ff; border-left: 3px solid #161130; }
+  .pixel-scroll::-webkit-scrollbar-thumb { background: #7c4dff; border: 2px solid #161130; }
+
+  /* Joyful Tamagotchi Daylight Sky */
+  .tamagotchi-sky {
+    background: linear-gradient(180deg, #3b9ae1 0%, #7ec8f8 55%, #dff3ff 100%);
+  }
+
+  /* Glowing Neon-Rim Code IDE Window */
+  .ide-perspective-wrap {
+    perspective: 1200px;
+  }
+
+  .ide-glass-window {
+    background: #0d152e;
+    border-radius: 16px;
+    border: 3px solid #161130;
+    position: relative;
+    box-shadow:
+      0 22px 45px rgba(15, 12, 36, 0.36),
+      0 0 0 3px #161130,
+      -5px -5px 20px rgba(255, 62, 157, 0.22),
+      5px 5px 24px rgba(25, 230, 255, 0.22);
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  }
+
+  /* Solid dark-indigo titlebar (zero gradient) */
+  .ide-titlebar {
+    background: #231942;
+    border-bottom: 3px solid #161130;
+    border-radius: 12px 12px 0 0;
+  }
+
+  /* Subtle dot-grid background for Figma UI/UX Lab */
+  .figma-grid-bg {
+    background-color: #f3efff;
+    background-image: radial-gradient(#b5a4e8 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+  }
+
+  /* Nintendo DS Handheld Shell */
+  .ds-shell {
+    background: linear-gradient(180deg, #ff5cad 0%, #e6398f 100%);
+    border: 4px solid #161130;
+    box-shadow:
+      inset -4px -4px 0px rgba(0, 0, 0, 0.22),
+      inset 4px 4px 0px rgba(255, 255, 255, 0.38),
+      0 8px 0 #9e1b5c,
+      0 12px 0 #161130;
+  }
+
+  /* Animations */
+  @keyframes pixelFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-pixel-float { animation: pixelFloat 2.3s steps(4) infinite; }
+
+  @keyframes cloudDrift {
+    0% { transform: translateX(-18px); }
+    50% { transform: translateX(18px); }
+    100% { transform: translateX(-18px); }
+  }
+  .animate-cloud { animation: cloudDrift 9s steps(18) infinite; }
+
+  @keyframes starTwinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+  }
+  .animate-twinkle { animation: starTwinkle 2s steps(2) infinite; }
+
+  /* Smooth Horizontal Swaying Motion for Corner Chibi */
+  @keyframes chibiHorizontalSway {
+    0%, 100% { transform: translateX(0px) rotate(0deg); }
+    25% { transform: translateX(8px) rotate(2.5deg); }
+    75% { transform: translateX(-5px) rotate(-2.5deg); }
+  }
+
+  /* Corner Chibi Companion (Disappears on one side, reappears on the other) */
+  #chibi-companion {
+    position: fixed;
+    bottom: 0;
+    left: 14px;
+    right: auto;
+    z-index: 45;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.28s ease-out, transform 0.28s ease-out;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  #chibi-companion.chibi-hidden {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+    pointer-events: none;
+  }
+  #chibi-companion.corner-left {
+    left: 14px;
+    right: auto;
+    align-items: flex-start;
+  }
+  #chibi-companion.corner-left #chibiBubble {
+    margin-left: 8px;
+    margin-right: 0;
+  }
+  #chibi-companion.corner-right {
+    left: auto;
+    right: 14px;
+    align-items: flex-end;
+  }
+  #chibi-companion.corner-right #chibiBubble {
+    margin-left: 0;
+    margin-right: 8px;
+  }
+  #chibi-companion.corner-right #cornerChibiCanvas {
+    transform: scaleX(-1);
+  }
+  .chibi-sway-wrap {
+    animation: chibiHorizontalSway 1.8s ease-in-out infinite;
+  }
+</style>
+</head>
+<body class="selection:bg-[#ff3e9d] selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TAMAGOTCHI SKY HERO                                                -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative tamagotchi-sky text-[#161130] pt-4 pb-0 overflow-hidden">
+    <!-- Top HUD Status Bar -->
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-pixel-ui z-20 relative">
+      <div class="flex items-center gap-2 bg-white/90 px-3 py-1 border-2 border-[#161130] shadow-[3px_3px_0_#161130]">
+        <span class="inline-block w-2.5 h-2.5 bg-[#10b981] border border-[#161130]"></span>
+        <span>PLAYER: AMANI AISSAOUI</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-3 bg-white/90 px-3 py-1 border-2 border-[#161130] shadow-[3px_3px_0_#161130]">
+        <span>SÉTIF, ALGERIA • 4TH YR CS (AI)</span>
+        <span class="text-[#ff3e9d] font-bold">♥ LVL 22</span>
+      </div>
+      <button id="soundToggleBtn" onclick="toggleChiptune()" class="pixel-btn bg-[#ffd447] px-3 py-1 font-pixel-ui text-xs text-[#161130] font-bold">
+        ♪ SFX: OFF
+      </button>
+    </div>
+
+    <!-- Giant Display Title + Yellow Tamagotchi Sticker -->
+    <div class="max-w-6xl mx-auto px-4 mt-5 relative z-20 text-center select-none">
+      <h1 class="font-pixel-title text-[28px] sm:text-[54px] md:text-[70px] lg:text-[84px] leading-none tracking-tight text-white uppercase"
+          style="text-shadow: -4px -4px 0 #161130, 4px -4px 0 #161130, -4px 4px 0 #161130, 4px 4px 0 #161130, 0 8px 0 #161130;">
+        AMANI.EXE
+      </h1>
+
+      <div class="mt-3 sm:-mt-3 mx-auto max-w-xl bg-[#ffe659] border-3 border-[#161130] px-4 py-2.5 shadow-[5px_5px_0_#161130]">
+        <p class="font-pixel-ui text-[11px] sm:text-xs md:text-sm text-[#161130] leading-snug font-bold">
+          4th-Yr CS Engineering (AI) • Data &amp; BI • Stochastic Simulation • UI/UX Designer. Press start to explore my world!
+        </p>
+      </div>
+    </div>
+
+    <!-- Pixel Clouds + Cheerful Bright-Eyed Chibi Mascot + Press Start -->
+    <div class="max-w-5xl mx-auto px-4 pt-6 pb-12 relative z-20 flex flex-col items-center">
+      <svg class="hidden md:block absolute left-2 top-8 w-44 h-24 animate-cloud pointer-events-none" viewBox="0 0 22 12">
+        <rect x="6" y="2" width="8" height="2" fill="#ffffff"/>
+        <rect x="4" y="4" width="13" height="2" fill="#ffffff"/>
+        <rect x="2" y="6" width="18" height="3" fill="#ffffff"/>
+        <rect x="2" y="9" width="18" height="1" fill="#cbe8ff"/>
+      </svg>
+      <svg class="hidden md:block absolute right-4 top-4 w-48 h-24 animate-cloud pointer-events-none" style="animation-delay:-4s" viewBox="0 0 22 12">
+        <rect x="8" y="1" width="7" height="2" fill="#ffffff"/>
+        <rect x="5" y="3" width="12" height="2" fill="#ffffff"/>
+        <rect x="1" y="5" width="19" height="4" fill="#ffffff"/>
+        <rect x="1" y="9" width="19" height="1" fill="#cbe8ff"/>
+      </svg>
+
+      <!-- Cheerful Chibi Sprite -->
+      <div class="animate-pixel-float mb-4 flex flex-col items-center">
+        <canvas id="heroMiniChibi" width="160" height="176" class="w-32 h-36 sm:w-36 sm:h-40 drop-shadow-[0_6px_0_rgba(22,17,48,0.3)]"></canvas>
+      </div>
+
+      <a href="#about" onclick="playBeep(660, 0.08)" class="pixel-btn bg-[#161130] text-white px-7 py-3.5 font-pixel-title text-xs sm:text-sm md:text-base tracking-wider flex items-center gap-3">
+        <span class="text-[#ff3e9d]">▶</span> Press start
+      </a>
+
+      <!-- Quick Action Pills -->
+<div class="mt-5 flex flex-wrap justify-center gap-2.5 font-pixel-ui text-xs">
+  <a href="https://github.com/aissamani" target="_blank" rel="noopener" class="pixel-btn bg-white text-[#161130] px-3 py-1.5 font-bold">GITHUB ↗</a>
+  <a href="https://www.linkedin.com/in/amani-aissaoui/" target="_blank" rel="noopener" class="pixel-btn bg-white text-[#161130] px-3 py-1.5 font-bold">LINKEDIN ↗</a>
+  <a href="https://www.behance.net/amaniaissaoui" target="_blank" rel="noopener" class="pixel-btn bg-white text-[#161130] px-3 py-1.5 font-bold">BEHANCE ↗</a>
+  <a href="resume.pdf"
+     download="amani-aissaoui.pdf"
+     onclick="playBeep(760, 0.08)"
+     class="pixel-btn bg-[#2ef2b8] text-[#161130] px-3 py-1.5 font-bold">
+    RESUME ↓
+  </a>
+</div>  
+    </div>
+
+    <!-- Jagged Pixel Horizon + Sticky Coral-Pink Navigation Ribbon -->
+    <div class="relative w-full mt-2">
+      <svg class="w-full h-12 sm:h-16 block" preserveAspectRatio="none" viewBox="0 0 160 20">
+        <path d="M0,20 L0,11 L10,11 L10,7 L18,7 L18,13 L28,13 L28,9 L36,9 L36,14 L124,14 L124,10 L134,10 L134,6 L142,6 L142,12 L152,12 L152,8 L160,8 L160,20 Z" fill="#ff3e9d"/>
+        <rect x="20" y="5" width="4" height="4" fill="#ffd447"/>
+        <rect x="136" y="2" width="4" height="4" fill="#2ef2b8"/>
+      </svg>
+
+      <nav id="pixel-nav" class="bg-[#ff3e9d] border-b-4 border-[#161130] py-2.5 px-3 sticky top-0 z-40 shadow-[0_5px_0_#161130]">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-5 font-pixel-ui text-xs sm:text-sm text-white font-bold">
+          <a href="#about" class="px-2.5 py-1 hover:bg-[#161130] hover:text-[#ffd447] transition">01. WHO AM I</a>
+          <a href="#projects" class="px-2.5 py-1 hover:bg-[#161130] hover:text-[#19e6ff] transition">02. CODE &amp; NODE IDE</a>
+          <a href="#uiux" class="px-2.5 py-1 hover:bg-[#161130] hover:text-[#ffd447] transition">03. UI/UX STUDIO</a>
+          <a href="#certificates" class="px-2.5 py-1 hover:bg-[#161130] hover:text-[#2ef2b8] transition">04. BADGES [05]</a>
+          <a href="#mini-game" class="px-2.5 py-1 bg-[#161130] text-[#ffd447] hover:bg-white hover:text-[#161130] transition">👾 PLAYER 01 DS</a>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. STAGE 01: WHO IS AMANI? (Verified Resume Bio & Leadership)         -->
+  <!-- ===================================================================== -->
+  <section id="about" data-pose="wave" data-corner="right" data-msg="Hii! Welcome to my creative world! ✨"
+           class="relative py-20 px-4 bg-[#f6f3ff] text-[#161130] border-b-4 border-[#161130] overflow-hidden">
+    <div class="max-w-6xl mx-auto relative">
+      <span class="animate-twinkle absolute right-8 -top-6 text-[#ff3e9d] font-pixel-title text-lg select-none">✦</span>
+      <span class="animate-twinkle absolute left-4 top-6 text-[#3b9ae1] font-pixel-title text-sm select-none" style="animation-delay:0.6s">+</span>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-center relative z-10">
+        <!-- Left Column: Verified Resume Bio + 4 Clean Domain Boxes -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-block bg-[#ffd447] border-2 border-[#161130] px-3 py-1 font-pixel-ui text-xs font-bold shadow-[3px_3px_0_#161130]">
+            STAGE 01 // CHARACTER BIO • UFAS1 &amp; ESTIN
+          </div>
+
+          <h2 class="font-pixel-title text-2xl sm:text-3xl md:text-4xl leading-snug text-[#161130]">
+            WHO IS <br />
+            <span class="text-[#ff3e9d]">AMANI</span>?
+          </h2>
+
+          <p class="text-xl sm:text-2xl leading-relaxed text-[#251e4a]">
+            I’m a <span class="bg-[#ff3e9d] text-white px-2 py-0.5 border border-[#161130] font-bold">4th-year CS Engineering student (AI Specialty)</span> at Université Ferhat Abbas Sétif 1 (prev. ESTIN), building systems where
+            <span class="text-[#059669] font-bold">Data &amp; BI Engineering</span>,
+            <span class="text-[#d97706] font-bold">Stochastic Simulation &amp; ML</span>, and
+            <span class="text-[#db2777] font-bold">UI/UX Product Design</span> meet.
+          </p>
+
+          
+
+          <!-- 4 Clean Domain Boxes (Titles Only) -->
+          <div class="grid sm:grid-cols-2 gap-3 pt-2 font-pixel-ui text-xs">
+            <div class="pixel-box bg-[#dff3ff] p-4 flex items-center gap-3">
+              <span class="text-2xl">🗄️</span>
+              <div class="font-bold text-[#0369a1]">DATA &amp; BI SYSTEMS</div>
+            </div>
+            <div class="pixel-box bg-[#fff4cc] p-4 flex items-center gap-3">
+              <span class="text-2xl">🌐</span>
+              <div class="font-bold text-[#b45309]">SIMULATION &amp; ML</div>
+            </div>
+            <div class="pixel-box bg-[#ffe0f0] p-4 flex items-center gap-3">
+              <span class="text-2xl">🎨</span>
+              <div class="font-bold text-[#be185d]">UI/UX &amp; DESIGN</div>
+            </div>
+            <div class="pixel-box bg-[#d9fff3] p-4 flex items-center gap-3">
+              <span class="text-2xl">📋</span>
+              <div class="font-bold text-[#047857]">AGILE &amp; IS ANALYSIS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Joyful Lavender OS Dialog Card (INFORMATION_SYSTEM.SYS) -->
+        <div class="lg:col-span-6 relative">
+          <div class="flex items-end justify-between px-4 -mb-1 relative z-20">
+            <svg class="w-20 h-16" viewBox="0 0 20 16">
+              <rect x="1" y="3" width="11" height="9" fill="#b794f4" stroke="#161130" stroke-width="1"/>
+              <rect x="3" y="5" width="7" height="5" fill="#161130"/>
+              <rect x="4" y="6" width="3" height="1" fill="#2ef2b8"/>
+              <rect x="4" y="8" width="5" height="1" fill="#ff3e9d"/>
+              <rect x="13" y="1" width="6" height="11" fill="#ffd447" stroke="#161130" stroke-width="1"/>
+              <rect x="15" y="3" width="2" height="1" fill="#161130"/>
+              <rect x="15" y="6" width="2" height="1" fill="#ff3e9d"/>
+            </svg>
+            <svg class="w-32 h-14" viewBox="0 0 24 11">
+              <rect x="8" y="1" width="7" height="2" fill="#ffd447"/>
+              <rect x="5" y="3" width="13" height="2" fill="#ff79c6"/>
+              <rect x="2" y="5" width="19" height="3" fill="#7ec8f8"/>
+              <rect x="1" y="8" width="22" height="2" fill="#ffffff"/>
+            </svg>
+          </div>
+
+          <div class="pixel-box bg-[#ebe4ff] p-5 sm:p-7 relative">
+            <div class="flex items-center justify-between border-b-4 border-[#161130] pb-3 mb-4">
+              <span class="font-pixel-ui text-xs sm:text-sm font-bold text-[#161130]">
+                📁 INFORMATION_SYSTEM.SYS
+              </span>
+              <div class="flex gap-1.5">
+                <span class="w-4 h-4 bg-[#ff3e9d] border-2 border-[#161130] inline-block"></span>
+                <span class="w-4 h-4 bg-[#19e6ff] border-2 border-[#161130] inline-block"></span>
+                <span class="w-4 h-4 bg-[#ffd447] border-2 border-[#161130] inline-block"></span>
+              </div>
+            </div>
+
+            <h3 class="font-pixel-title text-base sm:text-xl text-[#161130] mb-3 leading-snug">
+              VERIFIED SKILLS &amp; CREDENTIALS
+            </h3>
+
+            <div class="pixel-scroll bg-white border-4 border-[#161130] p-4 max-h-56 overflow-y-auto space-y-2 text-lg sm:text-xl text-[#161130]">
+              <div>1. Python (Pandas, NumPy, Scikit-learn, SimPy, Matplotlib)</div>
+              <div>2. SQL, ETL/ELT Pipelines, Star Schema &amp; Apache Superset</div>
+              <div>3. C, C++, UML System Modeling, HTML &amp; CSS</div>
+              <div>4. Docker, Linux, Anaconda, VS Code &amp; Overleaf</div>
+              <div>5. Figma UI/UX Prototyping, Adobe After Effects &amp; Canva</div>
+              <div>6. Agile Scrum, Kanban, Trello, Notion &amp; IS Diagnostics</div>
+              <div>7. Languages: Arabic (Native), French (B2 TCF), English (B2)</div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <a href="#projects" onclick="playBeep(560, 0.08)" class="pixel-btn bg-[#ff3e9d] text-white px-5 py-2.5 font-pixel-title text-xs inline-flex items-center gap-2 font-bold">
+                <span>LAUNCH CODE IDE</span>
+                <span>➜</span>
+              </a>
+
+              <div class="flex items-center gap-2">
+                <span class="font-pixel-ui text-xs font-bold text-[#3b2e73]">BAC: 17.63/20</span>
+                <span class="text-2xl">📂</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. STAGE 02: INTERACTIVE CODE & NODE-GRAPH IDE STUDIO                 -->
+  <!-- ===================================================================== -->
+  <section id="projects" data-pose="wave" data-corner="left" data-msg="Switch project tabs in the live IDE or pulse nodes! 🚀"
+           class="relative py-20 px-4 bg-[#e4f4ff] border-b-4 border-[#161130] overflow-hidden">
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-block bg-[#19e6ff] text-[#161130] px-3 py-1 font-pixel-ui text-xs font-bold border-2 border-[#161130] shadow-[3px_3px_0_#161130] mb-3">
+            STAGE 02 // INTERACTIVE ARCHITECTURE STUDIO
+          </div>
+          <h2 class="font-pixel-title text-2xl sm:text-3xl md:text-4xl text-[#161130] leading-snug">
+            ENGINEERING <span class="text-[#ff3e9d]">PROJECTS</span>
+          </h2>
+          <p class="text-xl text-[#3b3366] mt-2 max-w-2xl">
+            Select any module below to preview the project screenshot, architecture tree, and live system topology graph!
+          </p>
+        </div>
+
+        <!-- Project Module Switcher Pills -->
+        <div class="flex flex-wrap gap-2 font-pixel-ui text-xs" id="ideTabButtons"></div>
+      </div>
+
+      <!-- 3D-Tilted IDE Window -->
+      <div class="ide-perspective-wrap">
+        <div id="ideGlassWindow" class="ide-glass-window text-white overflow-hidden">
+          <!-- Solid Retro Dark-Indigo Window Titlebar -->
+          <div class="ide-titlebar px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#ff3e9d] border-2 border-[#161130] inline-block"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#ffd447] border-2 border-[#161130] inline-block"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#2ef2b8] border-2 border-[#161130] inline-block"></span>
+              <span id="ideFileName" class="ml-2 font-pixel-ui text-xs sm:text-sm font-bold text-[#161130] bg-[#f6f3ff] px-2.5 py-0.5 rounded border border-[#161130]">
+                Directory : ~/projects/01_faculty_simulation.py
+              </span>
+            </div>
+            <div class="flex items-center gap-2 font-pixel-ui text-xs text-[#161130] font-bold">
+              <span id="ideStatusBadge" class="bg-[#ffd447] px-2.5 py-0.5 border-2 border-[#161130]">DEPLOYED • SIMPY + WEB</span>
+              <button onclick="openCurrentQuestModal()" class="pixel-btn bg-white text-[#161130] px-3 py-1 text-xs font-bold">
+                FULL CASE LOG ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- Split IDE Workspace -->
+          <div class="grid lg:grid-cols-12 gap-0">
+            <!-- Left Side: 1. Project Screenshot First, 2. Architecture Tree Below -->
+            <div class="lg:col-span-6 p-4 sm:p-6 border-b-2 lg:border-b-0 lg:border-r-2 border-[#2a335c] font-mono text-sm sm:text-base relative flex flex-col justify-between">
+              <div class="mb-5">
+                <div class="flex items-center justify-between text-xs font-pixel-ui text-[#ffd447] mb-2">
+                  <span>1 // PROJECT_PREVIEW.PNG</span>
+                  <span id="ideKpiHighlight" class="text-[#2ef2b8]">CO2 ODE + QUEUEING</span>
+                </div>
+                <div class="relative rounded-xl border-2 border-[#2e3a6e] bg-[#070c1a] overflow-hidden aspect-video">
+                  <img id="ideProjectImg"
+                       src="images/ms.png"
+                       alt="Project Preview"
+                       onerror="this.onerror=null;this.src='https://placehold.co/800x450/161130/ffd447?text=ADD+YOUR+PROJECT+IMAGE';"
+                       class="w-full h-full object-cover block" />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-xs font-pixel-ui text-[#6ce5ff] mb-2.5 pb-2 border-b border-white/10">
+                  <span>2 // ARCHITECTURE_TREE</span>
+                  <span id="ideHexTag" class="text-[#ff6ec7]">#3D9A • MARKOV_PETRI</span>
+                </div>
+                <div id="ideSyntaxLines" class="space-y-2 font-pixel-body text-lg sm:text-xl"></div>
+              </div>
+            </div>
+
+            <!-- Right Side: Live Interactive Node-Graph Canvas + Project Overview & Links -->
+            <div class="lg:col-span-6 p-4 sm:p-6 flex flex-col justify-between bg-[#090f21]">
+              <div>
+                <div class="flex items-center justify-between font-pixel-ui text-xs text-[#ffd447] mb-2">
+                  <span>SYSTEM_TOPOLOGY.GRAPH</span>
+                  <span class="text-[#2ef2b8] text-[11px]">● LIVE DATA FLOW</span>
+                </div>
+
+                <div class="relative rounded-xl border-2 border-[#2e3a6e] bg-[#070c1a] overflow-hidden mb-4">
+                  <canvas id="ideNodeCanvas" width="480" height="215" class="w-full h-48 sm:h-52 block cursor-pointer"></canvas>
+                  <div id="nodeCaption" class="absolute bottom-2 left-3 right-3 flex items-center justify-between font-pixel-ui text-[10px] text-[#9fb2f0] pointer-events-none">
+                    <span>CLICK CANVAS TO PULSE PACKETS</span>
+                    <span id="ideStackSummary" class="text-[#19e6ff]">PYTHON • SIMPY • MARKOV • PETRI</span>
+                  </div>
+                </div>
+
+                <h3 id="ideProjectTitle" class="font-pixel-title text-sm sm:text-lg text-white leading-snug mb-2"></h3>
+                <p id="ideProjectDesc" class="text-lg sm:text-xl text-[#d6e0ff] leading-snug mb-3"></p>
+                <ul id="ideProjectBullets" class="space-y-1.5 text-base sm:text-lg text-[#9fb2f0] mb-4"></ul>
+              </div>
+
+              <div class="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2.5 font-pixel-ui text-xs">
+                <div id="ideTechChips" class="flex flex-wrap gap-1.5"></div>
+                <div id="ideActionLinks" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. STAGE 03: UI/UX DESIGN LAB                                         -->
+  <!-- ===================================================================== -->
+  <section id="uiux" data-pose="wave" data-corner="right" data-msg="Explore my Figma & web prototypes on the artboard! 🎨"
+           class="relative py-20 px-4 figma-grid-bg text-[#161130] border-b-4 border-[#161130] overflow-hidden">
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-block bg-[#ff3e9d] text-white px-3 py-1 font-pixel-ui text-xs font-bold border-2 border-[#161130] shadow-[3px_3px_0_#161130] mb-3">
+            STAGE 03 // PRODUCT DESIGN, UML &amp; WEB
+          </div>
+          <h2 class="font-pixel-title text-2xl sm:text-3xl md:text-4xl text-[#161130] leading-snug">
+            UI/UX <span class="text-[#ff3e9d]">DESIGN LAB</span>
+          </h2>
+          <p class="text-xl text-[#3b3366] mt-2 max-w-xl">
+            User-centered e-learning, real estate web platforms, and mobile prototypes backed by UML &amp; Figma systems.
+          </p>
+        </div>
+
+        <a href="https://www.behance.net/amaniaissaoui" target="_blank" rel="noopener"
+           class="pixel-btn bg-[#ffd447] text-[#161130] px-5 py-3 font-pixel-title text-xs font-bold">
+          BEHANCE PORTFOLIO ↗
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7" id="uiuxCardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. STAGE 04: CERTIFICATES & ACHIEVEMENTS (5 Verified Credentials)     -->
+  <!-- ===================================================================== -->
+  <section id="certificates" data-pose="wave" data-corner="left" data-msg="5 verified certificates unlocked! Click VERIFY to inspect! 🏅"
+           class="relative py-20 px-4 bg-[#fff4cc] text-[#161130] border-b-4 border-[#161130] overflow-hidden">
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-block bg-[#2ef2b8] text-[#161130] px-3 py-1 font-pixel-ui text-xs font-bold border-2 border-[#161130] shadow-[3px_3px_0_#161130] mb-3">
+            STAGE 04 // VERIFIED CREDENTIALS &amp; BADGES
+          </div>
+          <h2 class="font-pixel-title text-2xl sm:text-3xl md:text-4xl text-[#161130] leading-snug">
+            ACHIEVEMENT <span class="text-[#ff3e9d]">VAULT</span>
+          </h2>
+          <p class="text-xl text-[#3b3366] mt-2 max-w-2xl">
+            Verified certificates in Agile Project Management (Google), Business Analysis (IBM), Data Science (365 Data Science), Python (DataCamp), and the 7.77 Incubator Program.
+          </p>
+        </div>
+
+        <div class="bg-[#161130] text-[#ffd447] px-4 py-2.5 border-3 border-[#161130] font-pixel-title text-xs shadow-[4px_4px_0_#ff3e9d]">
+          BADGES: 05 / 05 ★
+        </div>
+      </div>
+
+      <div id="certificatesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. STAGE 05: PLAYER 01 HANDHELD DS PIXEL RUNNER                       -->
+  <!-- ===================================================================== -->
+  <section id="mini-game" data-pose="wave" data-corner="right" data-msg="Press START or tap the DS screen to double-jump! 👾"
+           class="relative py-20 px-4 bg-[#ebe4ff] text-[#161130] border-b-4 border-[#161130] overflow-hidden">
+    <div class="max-w-5xl mx-auto relative z-10">
+      <div class="text-center mb-10">
+        <div class="inline-block bg-[#ff3e9d] text-white px-3 py-1 font-pixel-ui text-xs font-bold border-2 border-[#161130] shadow-[3px_3px_0_#161130] mb-3">
+          STAGE 05 // BONUS ARCADE MINI-GAME
+        </div>
+        <h2 class="font-pixel-title text-2xl sm:text-3xl md:text-4xl text-[#161130] leading-snug">
+          PLAYER 01 <span class="text-[#ff3e9d]">PIXEL RUNNER</span>
+        </h2>
+        <p class="text-xl text-[#3b3366] mt-2">
+          Help Amani collect golden stars &amp; mint gems while double-jumping over glitch bugs!
+        </p>
+      </div>
+
+      <!-- Pink Nintendo DS Dual-Screen Handheld Shell -->
+      <div class="ds-shell rounded-3xl p-4 sm:p-7 max-w-4xl mx-auto">
+        <!-- Top Dark Bezel Screen + HUD -->
+        <div class="bg-[#161130] rounded-2xl p-3 sm:p-5 border-4 border-[#161130]">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-pixel-ui text-white mb-3 px-2">
+            <span class="text-[#2ef2b8]">SCORE: <strong id="runScore">0</strong></span>
+            <span class="text-[#ffd447]">BEST: <strong id="runHigh">0</strong></span>
+            <span class="text-[#ff3e9d]">LIVES: <strong id="runLives">♥♥♥</strong></span>
+          </div>
+
+          <canvas id="runnerCanvas" width="600" height="250"
+                  class="w-full h-56 sm:h-64 rounded-xl border-2 border-[#3b2868] bg-[#15092b] block cursor-pointer"></canvas>
+        </div>
+
+        <!-- Recessed Console Hinge Groove -->
+        <div class="my-4 h-3 bg-[#c92878] border-2 border-[#161130] rounded-full shadow-inner"></div>
+
+        <!-- Bottom Console Controls Row (Matches Screenshot Layout) -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-1 sm:px-2">
+          <!-- Bottom-Left Chibi Badge & Label -->
+          <div class="flex items-center gap-3.5">
+            <div class="w-16 h-16 bg-[#161130] border-3 border-white rounded-xl flex items-center justify-center shadow-[3px_3px_0_#161130] shrink-0 overflow-hidden">
+              <canvas id="dsChibiCanvas" width="120" height="124" class="w-14 h-14 block"></canvas>
+            </div>
+            <div class="text-left">
+              <div class="font-pixel-title text-xs sm:text-sm text-white tracking-wide drop-shadow-[2px_2px_0_#161130]">
+                AMANI-DS LITE
+              </div>
+              <div class="font-pixel-ui text-[11px] sm:text-xs text-white/95 font-bold mt-1">
+                DOUBLE-JUMP ENABLED
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom-Right Action Buttons -->
+          <div class="flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-end">
+            <button id="runStartBtn" onclick="startRunnerGame()"
+                    class="pixel-btn bg-[#ffd447] text-[#161130] px-5 py-3 font-pixel-title text-xs font-bold">
+              ▶ START
+            </button>
+            <button onclick="runnerJump()"
+                    class="pixel-btn bg-[#2ef2b8] text-[#161130] px-5 py-3 font-pixel-title text-xs font-bold">
+              ▲ JUMP
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. FOOTER & DIRECT CONTACT                                            -->
+  <!-- ===================================================================== -->
+  <footer id="contact" data-pose="wave" data-corner="left" data-msg="Let's build something awesome together! 💌"
+          class="bg-[#161130] text-white py-14 px-4">
+    <div class="max-w-5xl mx-auto text-center space-y-6">
+      <div class="inline-block bg-[#ffd447] text-[#161130] px-3 py-1 font-pixel-ui text-xs font-bold border-2 border-white">
+        PLAYER READY // OPEN TO INTERNSHIPS &amp; COLLABORATIONS
+      </div>
+
+      <h2 class="font-pixel-title text-xl sm:text-3xl text-white leading-snug">
+        LET’S BUILD YOUR NEXT <span class="text-[#ff3e9d]">SYSTEM</span>
+      </h2>
+
+      <p class="text-xl text-[#d6e0ff] max-w-xl mx-auto">
+        Sétif, Algeria • Data &amp; BI Engineering • Stochastic Simulation &amp; ML • UI/UX Design
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 font-pixel-ui text-xs font-bold">
+        <button onclick="copyEmail()" class="pixel-btn bg-[#2ef2b8] text-[#161130] px-4 py-2.5 flex items-center gap-2">
+          <span>amaniaiss24@gmail.com</span>
+          <span id="copyTag" class="bg-[#161130] text-white px-2 py-0.5 text-[10px]">COPY</span>
+        </button>
+        <a href="https://github.com/aissamani" target="_blank" rel="noopener" class="pixel-btn bg-white text-[#161130] px-4 py-2.5">GITHUB ↗</a>
+        <a href="https://www.linkedin.com/in/amani-aissaoui/" target="_blank" rel="noopener" class="pixel-btn bg-[#19e6ff] text-[#161130] px-4 py-2.5">LINKEDIN ↗</a>
+        <a href="https://www.behance.net/amaniaissaoui" target="_blank" rel="noopener" class="pixel-btn bg-[#ff3e9d] text-white px-4 py-2.5">BEHANCE ↗</a>
+      </div>
+
+      <p class="font-pixel-ui text-xs text-[#9fb2f0] pt-4">
+        © 2026 AMANI AISSAOUI • CRAFTED IN PIXELS &amp; CODE
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 8. FULL PROJECT CASE STUDY PAGE OVERLAY (Engineering & UI/UX)          -->
+  <!-- ===================================================================== -->
+  <div id="questModal" class="fixed inset-0 z-50 hidden bg-[#0f0c24]/85 p-3 sm:p-6 overflow-y-auto flex items-start sm:items-center justify-center">
+    <div class="pixel-box bg-[#f6f3ff] text-[#161130] max-w-4xl w-full p-5 sm:p-8 my-auto relative">
+      <!-- Top Case Study Page Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#161130] pb-3.5 mb-5">
+        <div class="flex items-center gap-2">
+          <span id="modalBadge" class="bg-[#ff3e9d] text-white font-pixel-ui text-xs px-3 py-1 border-2 border-[#161130] font-bold">CASE STUDY PAGE</span>
+          <span id="modalCategory" class="bg-[#ffd447] text-[#161130] font-pixel-ui text-xs px-2.5 py-1 border-2 border-[#161130] font-bold">DETAIL VIEW</span>
+        </div>
+        <button onclick="closeQuestModal()" class="pixel-btn bg-[#161130] text-white px-3.5 py-1.5 font-pixel-title text-xs font-bold">
+          ← BACK [X]
+        </button>
+      </div>
+
+      <!-- Case Study Hero Image -->
+      <div class="border-4 border-[#161130] bg-[#161130] mb-6 overflow-hidden aspect-video shadow-[5px_5px_0_#161130]">
+        <img id="modalHeroImg"
+             src="https://placehold.co/960x540/161130/2ef2b8?text=PROJECT+CASE+STUDY+PREVIEW"
+             alt="Project Case Study Screenshot"
+             onerror="this.onerror=null;this.src='https://placehold.co/960x540/161130/ffd447?text=ADD+CASE+STUDY+IMAGE';"
+             class="w-full h-full object-cover block" />
+      </div>
+
+      <!-- Title & Executive Overview -->
+      <h3 id="modalTitle" class="font-pixel-title text-lg sm:text-2xl text-[#161130] mb-3 leading-snug"></h3>
+      <p id="modalSummary" class="text-xl sm:text-2xl text-[#251e4a] mb-6 leading-relaxed"></p>
+
+      <!-- Problem -> Solution -> Impact 3-Box Grid -->
+      <div class="grid md:grid-cols-3 gap-4 mb-6">
+        <div class="pixel-box bg-[#ffe0f0] p-4">
+          <div class="font-pixel-ui text-xs font-bold text-[#be185d] mb-1.5">01 // CHALLENGE</div>
+          <p id="modalProblem" class="text-lg text-[#161130] leading-snug"></p>
+        </div>
+        <div class="pixel-box bg-[#dff3ff] p-4">
+          <div class="font-pixel-ui text-xs font-bold text-[#0369a1] mb-1.5">02 // SOLUTION</div>
+          <p id="modalSolution" class="text-lg text-[#161130] leading-snug"></p>
+        </div>
+        <div class="pixel-box bg-[#d9fff3] p-4">
+          <div class="font-pixel-ui text-xs font-bold text-[#047857] mb-1.5">03 // KEY IMPACT</div>
+          <p id="modalImpact" class="text-lg text-[#161130] leading-snug font-bold"></p>
+        </div>
+      </div>
+
+      <!-- Deep-Dive Architecture / UX Process Steps -->
+      <div class="bg-white border-4 border-[#161130] p-4 sm:p-5 mb-6">
+        <div class="font-pixel-ui text-xs font-bold text-[#161130] mb-2.5 border-b-2 border-[#161130]/15 pb-1.5">
+          SYSTEM / DESIGN BREAKDOWN
+        </div>
+        <ul id="modalBullets" class="space-y-2 text-lg sm:text-xl text-[#161130] list-disc pl-6"></ul>
+      </div>
+
+      <!-- Tags & Action Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <div id="modalTags" class="flex flex-wrap gap-2 font-pixel-ui text-xs font-bold"></div>
+        <div id="modalLinks" class="flex flex-wrap gap-3 font-pixel-ui text-xs font-bold"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 9. CORNER CHIBI COMPANION                                             -->
+  <!-- ===================================================================== -->
+  <div id="chibi-companion" class="corner-left">
+    <div id="chibiBubble"
+         class="mb-1 ml-2 bg-white text-[#161130] border-3 border-[#161130] px-3 py-1.5 shadow-[4px_4px_0_#161130] font-pixel-ui text-[11px] font-bold max-w-[220px] leading-snug">
+      Hii! Welcome to my pixel world! ✨
+    </div>
+    <button onclick="cycleChibiMessage()" title="Click me!"
+            class="chibi-sway-wrap bg-transparent border-0 p-0 cursor-pointer focus:outline-none">
+      <canvas id="cornerChibiCanvas" width="136" height="150"
+              class="w-24 h-28 sm:w-28 sm:h-32 block drop-shadow-[0_4px_0_#161130] hover:scale-105 transition-transform"></canvas>
+    </button>
+  </div>
+
+<script>
+// ============================================================================
+// 0. GLOBAL STATE & CHEERFUL BRIGHT-EYED CHIBI SPRITE
+// ============================================================================
+let sfxEnabled = false;
+let audioCtx = null;
+let tick = 0;
+let msgIdx = 0;
+let currentPose = "wave";
+let gameMood = "cheer"; // "cheer" | "win" | "cry"
+
+const CHIBI_PAL = {
+  ".": null,
+  "K": "#1a0d2e",
+  "H": "#d484b4",
+  "h": "#f0a8d4",
+  "d": "#a65988",
+  "S": "#ffe6d5",
+  "s": "#f7ccb4",
+  "B": "#ff8fb1",
+  "E": "#23123d",
+  "W": "#ffffff",
+  "M": "#ff4f8b",
+  "O": "#331c54",
+  "o": "#4c2c7a",
+  "G": "#ffd447",
+  "T": "#19e6ff",
+  "t": "#7ceeff"
+};
+
+const CHIBI_BASE = [
+  "..........KKKKKKKKKKKK..........",
+  "........KKHHHHHHHHHHHHKK........",
+  ".......KHHhhhhhhhhhhhhHHK.......",
+  "......KHHhHHHHHHHHHHHHhHHK......",
+  ".....KHHhHHHHGGGGHHHHHHhHHK.....",
+  ".....KHHhHHHGGGGGGHHHHHhHHK.....",
+  "....KHHhHHHHHKKKKHHHHHHHhHHK....",
+  "....KHHhHHHKKSSSSKKHHHHHhHHK....",
+  "....KHHhHHKSSSSSSSSKHHHHhHHK....",
+  "....KHHhHKSSSSSSSSSSKHHHhHHK....",
+  "....KHHhKSSSSSSSSSSSSKHHhHHK....",
+  "....KHHKSSKKKSSSSKKKSSKHHhHK....",
+  "....KHHKSKWWWKSSKWWWKSSKHHHK....",
+  "....KHHKSKWEEKSSKWEEKSSKHHHK....",
+  "....KHHKSKEEEKSSKEEEKSSKHHHK....",
+  "....KHHKSSBBBSSSSBBBSSSKHHHK....",
+  ".....KHHKSSSSSMMMSSSSSKHHHK.....",
+  ".....KHHdKSSSSMMMSSSKdHHHK......",
+  "......KHHddKKKKKKKKddHHHK.......",
+  ".......KddHHHHHHHHHHddK.........",
+  "......KHHddddHHHHddddHHK........",
+  ".....KOOdddddddddddddOOOK.......",
+  "....KOOoOOKKKKKKKKKKOOoOOK......",
+  "....KOOoOOOOOOOOOOOOOOoOOK......",
+  "...KOOoOOOOOOOOOOOOOOOOoOOK.....",
+  "...KOOoOOOOOOOOOOOOOOOOoOOK.....",
+  "...KKKKOOOOOOOOOOOOOOOOOOOO.....",
+  "...KSSKOOOOOOOOOOOOOOOOOOOO.....",
+  "....KKKOOOOOOOOOOOOOOOOOOOO.....",
+  ".....KOOOOOOOOOOOOOOOOOOK.......",
+  ".....KOOoOOOOOOOOOOOOoOOK.......",
+  "....KOOoOOOOOOOOOOOOOOoOOK......",
+  "....KKKKKKKKKKKKKKKKKKKKKK......",
+  ".......KKKKK......KKKKK........."
+];
+
+function drawCheerfulChibi(ctx, scale, tick, pose = "wave", showHearts = true) {
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  const blink = (tick % 18 === 0) && pose !== "cry" && pose !== "win";
+  const wavePhase = tick % 4; // 4-step horizontal side-to-side wave
+  const bob = (pose === "cry")
+    ? (tick % 2 === 0 ? 0 : 1)
+    : ((tick % 4 < 2) ? 0 : -1);
+  const shakeX = (pose === "cry") ? ((tick % 2 === 0) ? -1 : 1) * (scale * 0.45) : 0;
+
+  const offsetX = Math.floor((ctx.canvas.width - 32 * scale) / 2) + shakeX;
+  const offsetY = Math.floor((ctx.canvas.height - 34 * scale) / 2) + bob * (scale * 0.4);
+
+  for (let r = 0; r < CHIBI_BASE.length; r++) {
+    let row = CHIBI_BASE[r];
+
+    // Horizontal side-to-side hand wave
+    if (pose === "wave" || pose === "cheer" || pose === "win") {
+      if (wavePhase === 0) {
+        if (r === 21) row = ".KKK.KOOdddddddddddddOOOK.......";
+        if (r === 22) row = "KSSSKOOoOOKKKKKKKKKKOOoOOK......";
+        if (r === 23) row = ".KKK.KOOoOOOOOOOOOOOOOOoOOK.....";
+        if (r === 26 || r === 27 || r === 28) {
+          row = row.replace("KSSK", "KOOo").replace("KKKK", "KOOo").replace("KKK", "KOO");
+        }
+      } else if (wavePhase === 1 || wavePhase === 3) {
+        if (r === 21) row = "..KKK.OOdddddddddddddOOOK.......";
+        if (r === 22) row = ".KSSSKOOoOOKKKKKKKKKKOOoOOK.....";
+        if (r === 23) row = "..KKK.OOoOOOOOOOOOOOOOOoOOK.....";
+        if (r === 26 || r === 27 || r === 28) {
+          row = row.replace("KSSK", "KOOo").replace("KKKK", "KOOo").replace("KKK", "KOO");
+        }
+      } else {
+        if (r === 21) row = "...KKKOOdddddddddddddOOOK.......";
+        if (r === 22) row = "..KSSSKOoOOKKKKKKKKKKOOoOOK.....";
+        if (r === 23) row = "...KKKOOoOOOOOOOOOOOOOOoOOK.....";
+        if (r === 26 || r === 27 || r === 28) {
+          row = row.replace("KSSK", "KOOo").replace("KKKK", "KOOo").replace("KKK", "KOO");
+        }
+      }
+    } else if (pose === "cry") {
+      if (r === 18) row = "......KHHddKKKKKKKKddHHHK.......";
+      if (r === 19) row = ".....KSSKdHHHHHHHHHHdKSSK.......";
+      if (r === 20) row = ".....KKKKddddHHHHddddKKKK.......";
+      if (r === 26 || r === 27 || r === 28) {
+        row = row.replace("KSSK", "KOOo").replace("KKKK", "KOOo").replace("KKK", "KOO");
+      }
+    }
+
+    // Obvious happy smile on DS badge when winning
+    if (pose === "win") {
+      if (r === 11) row = "....KHHKSSSSSSSSSSSSSSKHHhHK....";
+      if (r === 12) row = "....KHHKSSKKKSSSSKKKSSKHHHK.....";
+      if (r === 13) row = "....KHHKSKSSSKSSKSSSKSSKHHHK....";
+      if (r === 14) row = "....KHHKSSSSSSSSSSSSSSKHHHK.....";
+      if (r === 16) row = ".....KHHKSSSMMMMMMMSSSKHHHK.....";
+      if (r === 17) row = ".....KHHdKSSWWWWWWWSSKdHHHK.....";
+    }
+
+    // Obvious crying face on DS badge when hit / losing
+    if (pose === "cry") {
+      if (r === 11) row = "....KHHKSKKSSSSSSSSKKSKHHhHK....";
+      if (r === 12) row = "....KHHKSSKKKSSSSKKKSSKHHHK.....";
+      if (r === 13) row = "....KHHKSKTTKSSSSKTTKSSKHHHK....";
+      if (r === 14) row = "....KHHKSKTTKSSSSKTTKSSKHHHK....";
+      if (r === 15) row = "....KHHKSSTTTBBBBTTTSKHHHK......";
+      if (r === 16) row = ".....KHHKSSTTKMMKTTSSKHHHK......";
+      if (r === 17) row = ".....KHHdKTTMMMMMMTTKdHHHK......";
+    }
+
+    for (let c = 0; c < row.length; c++) {
+      let ch = row[c];
+      if (blink && (r === 12 || r === 13 || r === 14) && (ch === "E" || ch === "W" || ch === "K") && c > 8 && c < 23) {
+        ch = (r === 13) ? "E" : "S";
+      }
+      const col = CHIBI_PAL[ch];
+      if (!col) continue;
+      ctx.fillStyle = col;
+      ctx.fillRect(offsetX + c * scale, offsetY + r * scale, scale, scale);
+    }
+  }
+
+  // Dramatic streaming pixel tears when crying
+  if (pose === "cry") {
+    const stream = tick % 3;
+    ctx.fillStyle = "#19e6ff";
+    ctx.fillRect(offsetX + 9 * scale, offsetY + (15 + stream) * scale, scale * 2, scale * 6);
+    ctx.fillRect(offsetX + 20 * scale, offsetY + (15 + ((stream + 1) % 3)) * scale, scale * 2, scale * 6);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(offsetX + 9 * scale, offsetY + (16 + stream) * scale, scale, scale * 2);
+    ctx.fillRect(offsetX + 21 * scale, offsetY + (16 + ((stream + 1) % 3)) * scale, scale, scale * 2);
+
+    ctx.fillStyle = "#19e6ff";
+    const fly = (tick % 3) * scale;
+    ctx.fillRect(offsetX + 5 * scale - fly, offsetY + 14 * scale + fly, scale * 1.5, scale * 1.5);
+    ctx.fillRect(offsetX + 25 * scale + fly, offsetY + 14 * scale + fly, scale * 1.5, scale * 1.5);
+  }
+
+  if (showHearts && pose !== "cry") {
+    const hf = (tick % 4 < 2) ? 0 : -1;
+    drawMiniHeart(ctx, offsetX - 2 * scale, offsetY + (13 + hf) * scale, scale * 0.85, "#ff3e9d");
+    drawMiniHeart(ctx, offsetX + 29 * scale, offsetY + (7 - hf) * scale, scale * 0.85, "#ffd447");
+  }
+}
+
+function drawMiniHeart(ctx, x, y, s, color) {
+  const heart = [".PP.PP.", "PPPPPPP", "PPPPPPP", ".PPPPP.", "..PPP..", "...P..."];
+  ctx.fillStyle = color;
+  for (let r = 0; r < heart.length; r++) {
+    for (let c = 0; c < heart[r].length; c++) {
+      if (heart[r][c] === "P") ctx.fillRect(x + c * s, y + r * s, s, s);
+    }
+  }
+}
+
+const heroCtx = document.getElementById("heroMiniChibi").getContext("2d");
+const dsCtx = document.getElementById("dsChibiCanvas").getContext("2d");
+const cornerCtx = document.getElementById("cornerChibiCanvas").getContext("2d");
+
+function renderSprites() {
+  drawCheerfulChibi(heroCtx, 4.2, tick, "wave", true);
+  drawCheerfulChibi(dsCtx, 3.3, tick, gameMood, true);
+  drawCheerfulChibi(cornerCtx, 3.6, tick, currentPose, false);
+}
+renderSprites();
+setInterval(() => { tick++; renderSprites(); }, 240);
+
+// ============================================================================
+// 2. INTERACTIVE CODE & NODE-GRAPH IDE STUDIO (Projects Section — Exact Resume)
+//    Replace `img` URLs below with your real project screenshots!
+// ============================================================================
+const PROJECTS = [
+  {
+    tab: "01. FACULTY SIM",
+    file: "Directory : ~/projects/01_faculty_simulation.py",
+    status: "DEPLOYED • SIMPY + WEB",
+    hex: "#3D9A • MARKOV_PETRI",
+    kpi: "CO2 ODE + QUEUEING",
+    stackSummary: "PYTHON • SIMPY • MARKOV • PETRI",
+    img: "images/ms.png",
+    title: "Faculty Simulation — Stochastic Modeling & Deployed App",
+    desc: "Discrete-event simulation and mathematical modeling of campus flows using SimPy, ergodic Markov chains, queueing networks, Petri nets, and CO2 differential equations.",
+    bullets: [
+      "Modeled stochastic student arrivals and service bottlenecks via SimPy discrete-event simulation.",
+      "Formulated ergodic Markov chains, queueing networks, and Petri nets for state transitions.",
+      "Integrated differential equations (ODE) to simulate indoor CO2 concentration dynamics."
+    ],
+    tags: ["PYTHON", "SIMPY", "MARKOV CHAINS", "PETRI NETS"],
+    github: "https://github.com/aissamani/faculty-campus-simulation",
+    demo: "https://aissamani.github.io/faculty-campus-simulation/web/",
+    problem: "Campus lecture halls and shared facilities experienced unpredictable queue congestion and indoor CO2 buildup during peak academic hours.",
+    solution: "Engineered a deployed SimPy discrete-event simulation backed by ergodic Markov chains, queueing networks, Petri nets, and CO2 differential equations.",
+    impact: "Deployed interactive simulation validating bottleneck relief strategies and air-quality dynamics across campus zones.",
+    syntax: [
+      { ln: "01", pills: [{ txt: "SIMPY", bg: "#ffd447", fg: "#0b1326" }, { txt: "DISCRETE_EVENT", bg: "#19e6ff", fg: "#0b1326" }], tail: ">> run_sim()" },
+      { ln: "02", pills: [{ txt: "MARKOV", bg: "#ff3e9d", fg: "#fff" }, { txt: "PETRI_NETS", bg: "#9b6dff", fg: "#fff" }], tail: "-> state_flow" },
+      { ln: "03", pills: [{ txt: "QUEUE_NET", bg: "#19e6ff", fg: "#0b1326" }, { txt: "CO2_ODE", bg: "#ff3e9d", fg: "#fff" }], tail: "=> solve_ode()" },
+      { ln: "04", pills: [{ txt: "DEPLOYED", bg: "#2ef2b8", fg: "#0b1326" }, { txt: "WEB_APP", bg: "#ffd447", fg: "#0b1326" }], tail: "[LIVE_BUILD]" }
+    ],
+    nodes: [
+      { x: 105, y: 60,  r: 12, color: "#ffd447", label: "ARR" },
+      { x: 105, y: 158, r: 12, color: "#19e6ff", label: "ODE" },
+      { x: 225, y: 110, r: 15, color: "#ff3e9d", label: "SIM" },
+      { x: 340, y: 65,  r: 12, color: "#9b6dff", label: "MRK" },
+      { x: 345, y: 158, r: 12, color: "#2ef2b8", label: "PTR" },
+      { x: 435, y: 110, r: 12, color: "#ffd447", label: "WEB" }
+    ],
+    edges: [[0,2],[1,2],[2,3],[2,4],[3,5],[4,5]]
+  },
+  {
+    tab: "02. SUPPLY CHAIN BI",
+    file: "Directory : ~/projects/02_supply_chain_bi.py",
+    status: "STAR SCHEMA + SUPERSET",
+    hex: "#0E5F • ETL_PIPELINE",
+    kpi: "LOGISTICS CONTROL TOWER",
+    stackSummary: "PYTHON • ETL • STAR SCHEMA • SUPERSET",
+    img: "images/D1.png",
+    title: "Enterprise Global Supply Chain & Logistics Control Tower",
+    desc: "End-to-end BI data warehouse and ETL pipeline feeding an analytical Star Schema and Apache Superset dashboards for global logistics monitoring.",
+    bullets: [
+      "Built automated Python ETL pipelines for extraction, data cleansing, and schema loading.",
+      "Designed an analytical Star Schema (fact & dimension tables) optimized for BI queries.",
+      "Created executive Apache Superset dashboards tracking delivery delays and logistics KPIs."
+    ],
+    tags: ["PYTHON", "ETL", "STAR SCHEMA", "APACHE SUPERSET"],
+    github: "https://github.com/aissamani/logistics-analysis",
+    demo: null,
+    problem: "Raw global supply-chain records were fragmented in flat files, making shipment bottleneck detection and SLA tracking slow and error-prone.",
+    solution: "Built an automated ETL pipeline populating an analytical Star Schema connected directly to interactive Apache Superset logistics dashboards.",
+    impact: "Unified end-to-end shipment visibility across regions, delivery modes, and late-delivery risk indicators.",
+    syntax: [
+      { ln: "01", pills: [{ txt: "EXTRACT", bg: "#ff3e9d", fg: "#fff" }, { txt: "PANDAS_ETL", bg: "#19e6ff", fg: "#0b1326" }], tail: ">> ingest_raw()" },
+      { ln: "02", pills: [{ txt: "CLEANSE", bg: "#19e6ff", fg: "#0b1326" }, { txt: "TRANSFORM", bg: "#ff3e9d", fg: "#fff" }], tail: "-> normalize()" },
+      { ln: "03", pills: [{ txt: "#0E5F", bg: "#2ef2b8", fg: "#0b1326" }, { txt: "STAR_SCHEMA", bg: "#ff3e9d", fg: "#fff" }], tail: "=> load_dw()" },
+      { ln: "04", pills: [{ txt: "SUPERSET", bg: "#ffd447", fg: "#0b1326" }, { txt: "BI_KPI", bg: "#9b6dff", fg: "#fff" }], tail: "[CONTROL_TOWER]" }
+    ],
+    nodes: [
+      { x: 110, y: 110, r: 13, color: "#ff3e9d", label: "RAW" },
+      { x: 215, y: 70,  r: 12, color: "#19e6ff", label: "ETL" },
+      { x: 225, y: 155, r: 12, color: "#ffd447", label: "DIM" },
+      { x: 335, y: 110, r: 14, color: "#9b6dff", label: "STAR" },
+      { x: 425, y: 55,  r: 11, color: "#2ef2b8", label: "KPI" },
+      { x: 430, y: 162, r: 11, color: "#ffd447", label: "BI" }
+    ],
+    edges: [[0,1],[0,2],[1,3],[2,3],[3,4],[3,5]]
+  },
+  {
+    tab: "03. HYBRID RECSYS",
+    file: "Directory : ~/projects/03_weighted_hybrid_ml.py",
+    status: "ML MODEL EVALUATED",
+    hex: "#FF3E • WEIGHTED_HYBRID",
+    kpi: "MULTI-FILTERING FUSION",
+    stackSummary: "PYTHON • SCIKIT-LEARN • PANDAS",
+    img: "images/ML.png",
+    title: "Weighted Hybrid Recommendation System (Machine Learning)",
+    desc: "Design and evaluation of a weighted hybrid recommendation engine combining collaborative and content-based filtering strategies.",
+    bullets: [
+      "Combined multiple filtering algorithms using tunable weighting coefficients to overcome cold-start limits.",
+      "Preprocessed interaction matrices and feature vectors with Pandas, NumPy, and Scikit-learn.",
+      "Evaluated ranking accuracy and precision metrics across hybrid weight configurations."
+    ],
+    tags: ["PYTHON", "SCIKIT-LEARN", "PANDAS", "MACHINE LEARNING"],
+    github: "https://github.com/aissamani",
+    demo: null,
+    problem: "Single-approach recommenders suffer from cold-start sparsity (collaborative) or overspecialization (content-based).",
+    solution: "Engineered a Weighted Hybrid Recommender in Python & Scikit-learn blending normalized scores from multiple filtering pipelines.",
+    impact: "Improved recommendation relevance and coverage across cold-start and active user profiles.",
+    syntax: [
+      { ln: "01", pills: [{ txt: "PANDAS", bg: "#ff3e9d", fg: "#fff" }, { txt: "MATRIX_PREP", bg: "#ffd447", fg: "#0b1326" }], tail: ">> build_features()" },
+      { ln: "02", pills: [{ txt: "COLLAB_CF", bg: "#19e6ff", fg: "#0b1326" }, { txt: "CONTENT_BF", bg: "#9b6dff", fg: "#fff" }], tail: "-> score_models()" },
+      { ln: "03", pills: [{ txt: "ALPHA_W", bg: "#2ef2b8", fg: "#0b1326" }, { txt: "HYBRID_SUM", bg: "#ff3e9d", fg: "#fff" }], tail: "=> blend_scores()" },
+      { ln: "04", pills: [{ txt: "SKLEARN", bg: "#ffd447", fg: "#0b1326" }, { txt: "EVAL_METRICS", bg: "#19e6ff", fg: "#0b1326" }], tail: "[TOP_N_RANK]" }
+    ],
+    nodes: [
+      { x: 110, y: 110, r: 14, color: "#ff3e9d", label: "DATA" },
+      { x: 215, y: 58,  r: 12, color: "#ffd447", label: "CF" },
+      { x: 220, y: 162, r: 12, color: "#19e6ff", label: "CBF" },
+      { x: 330, y: 110, r: 14, color: "#9b6dff", label: "W-HYB" },
+      { x: 430, y: 110, r: 13, color: "#2ef2b8", label: "TOP-N" }
+    ],
+    edges: [[0,1],[0,2],[1,3],[2,3],[3,4]]
+  },
+  {
+    tab: "04. DECISION TREES",
+    file: "Directory : ~/projects/04_decision_visualizer.py",
+    status: "PYTHON INTERACTIVE UI",
+    hex: "#7C4D • DECISION_TREES",
+    kpi: "CHOICE OPTIMIZATION",
+    stackSummary: "PYTHON • DECISION ALGORITHMS",
+    img: "images/minmax.png",
+    title: "Interactive Decision Algorithm & Tree Visualizer",
+    desc: "Interactive Python interface generating dynamic decision trees to illustrate algorithmic choice optimization and branching criteria.",
+    bullets: [
+      "Built an interactive Python GUI rendering decision tree nodes, split thresholds, and outcomes.",
+      "Demonstrated step-by-step choice optimization and path evaluation for decision support."
+    ],
+    tags: ["PYTHON", "DECISION TREES", "ALGORITHMS", "VISUALIZATION"],
+    github: "https://github.com/aissamani",
+    demo: null,
+    problem: "Understanding how decision algorithms evaluate split criteria and optimize multi-step choices is difficult from static formulas alone.",
+    solution: "Created an interactive Python application that generates and renders visual decision trees for real-time choice exploration.",
+    impact: "Makes branching logic, decision paths, and optimization trade-offs immediately interpretable.",
+    syntax: [
+      { ln: "01", pills: [{ txt: "INPUT_SET", bg: "#19e6ff", fg: "#0b1326" }, { txt: "CRITERIA", bg: "#ff3e9d", fg: "#fff" }], tail: ">> parse_rules()" },
+      { ln: "02", pills: [{ txt: "TREE_GEN", bg: "#ffd447", fg: "#0b1326" }, { txt: "SPLIT_NODE", bg: "#9b6dff", fg: "#fff" }], tail: "-> build_branches()" },
+      { ln: "03", pills: [{ txt: "OPTIMIZE", bg: "#ff3e9d", fg: "#fff" }, { txt: "BEST_PATH", bg: "#2ef2b8", fg: "#0b1326" }], tail: "=> evaluate()" },
+      { ln: "04", pills: [{ txt: "PYTHON_UI", bg: "#19e6ff", fg: "#0b1326" }, { txt: "TREE_PLOT", bg: "#ffd447", fg: "#0b1326" }], tail: "[INTERACTIVE]" }
+    ],
+    nodes: [
+      { x: 240, y: 46,  r: 13, color: "#ffd447", label: "ROOT" },
+      { x: 145, y: 112, r: 12, color: "#19e6ff", label: "OPT-A" },
+      { x: 335, y: 112, r: 12, color: "#ff3e9d", label: "OPT-B" },
+      { x: 95,  y: 175, r: 10, color: "#9b6dff", label: "LEAF1" },
+      { x: 195, y: 175, r: 10, color: "#2ef2b8", label: "BEST" },
+      { x: 385, y: 175, r: 10, color: "#ffd447", label: "LEAF3" }
+    ],
+    edges: [[0,1],[0,2],[1,3],[1,4],[2,5]]
+  }
+];
+
+let activeIdeIdx = 0;
+let graphPackets = [];
+
+function selectIdeProject(idx) {
+  activeIdeIdx = idx;
+  playBeep(640 + idx * 70, 0.06);
+  const p = PROJECTS[idx];
+
+  const btnWrap = document.getElementById("ideTabButtons");
+  btnWrap.innerHTML = PROJECTS.map((item, i) => `
+    <button onclick="selectIdeProject(${i})"
+            class="pixel-btn px-3.5 py-2 font-bold ${i === idx ? "bg-[#ff3e9d] text-white" : "bg-white text-[#161130]"}">
+      ${item.tab}
+    </button>
+  `).join("");
+
+  document.getElementById("ideFileName").textContent = p.file;
+  document.getElementById("ideStatusBadge").textContent = p.status;
+  document.getElementById("ideHexTag").textContent = p.hex;
+  document.getElementById("ideKpiHighlight").textContent = p.kpi;
+  document.getElementById("ideStackSummary").textContent = p.stackSummary;
+
+  const previewImg = document.getElementById("ideProjectImg");
+  previewImg.src = p.img;
+  previewImg.alt = p.title;
+
+  document.getElementById("ideSyntaxLines").innerHTML = p.syntax.map(line => `
+    <div class="flex flex-wrap items-center gap-2 bg-white/5 px-3 py-1.5 rounded border border-white/10">
+      <span class="text-[#6272a4] font-pixel-ui text-xs mr-1">${line.ln}</span>
+      ${line.pills.map(pl => `<span class="px-2 py-0.5 rounded font-pixel-ui text-xs font-bold" style="background:${pl.bg};color:${pl.fg}">${pl.txt}</span>`).join("")}
+      <span class="text-[#a6b4e8] text-base sm:text-lg">${line.tail}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("ideProjectTitle").textContent = p.title;
+  document.getElementById("ideProjectDesc").textContent = p.desc;
+  document.getElementById("ideProjectBullets").innerHTML = p.bullets.map(b =>
+    `<li class="flex items-start gap-2"><span class="text-[#19e6ff]">▸</span><span>${b}</span></li>`
+  ).join("");
+
+  document.getElementById("ideTechChips").innerHTML = p.tags.map(t =>
+    `<span class="bg-[#1b2447] text-[#a6b4e8] px-2.5 py-1 rounded border border-[#364480]">${t}</span>`
+  ).join("");
+
+  let linksHtml = "";
+  if (p.demo) {
+    linksHtml += `<a href="${p.demo}" target="_blank" rel="noopener" class="pixel-btn bg-[#ff3e9d] text-white px-3.5 py-1.5 font-bold">${p.demoLabel || "LIVE DEMO ↗"}</a>`;
+  }
+  if (p.github) {
+    linksHtml += `<a href="${p.github}" target="_blank" rel="noopener" class="pixel-btn bg-[#2ef2b8] text-[#161130] px-3.5 py-1.5 font-bold">GITHUB ↗</a>`;
+  }
+  document.getElementById("ideActionLinks").innerHTML = linksHtml;
+
+  spawnGraphPackets();
+}
+
+const ideWin = document.getElementById("ideGlassWindow");
+ideWin.addEventListener("mousemove", e => {
+  if (window.innerWidth < 1024) return;
+  const rect = ideWin.getBoundingClientRect();
+  const nx = (e.clientX - rect.left) / rect.width - 0.5;
+  const ny = (e.clientY - rect.top) / rect.height - 0.5;
+  ideWin.style.transform = `rotateY(${nx * 3.5}deg) rotateX(${-ny * 2.5}deg)`;
+});
+ideWin.addEventListener("mouseleave", () => {
+  ideWin.style.transform = "rotateY(0deg) rotateX(0deg)";
+});
+
+const nodeCanvas = document.getElementById("ideNodeCanvas");
+const nCtx = nodeCanvas.getContext("2d");
+
+function spawnGraphPackets() {
+  const proj = PROJECTS[activeIdeIdx];
+  graphPackets = proj.edges.map((edge, i) => ({
+    edgeIdx: i,
+    t: (i * 0.25) % 1,
+    speed: 0.012 + (i % 3) * 0.004
+  }));
+}
+
+nodeCanvas.addEventListener("pointerdown", () => {
+  playBeep(780, 0.05);
+  spawnGraphPackets();
+});
+
+let graphTick = 0;
+function animateIdeNodeGraph() {
+  graphTick++;
+  const proj = PROJECTS[activeIdeIdx];
+  nCtx.clearRect(0, 0, nodeCanvas.width, nodeCanvas.height);
+
+  nCtx.strokeStyle = "rgba(75, 100, 175, 0.14)";
+  nCtx.lineWidth = 1;
+  for (let gx = 0; gx < nodeCanvas.width; gx += 32) {
+    nCtx.beginPath(); nCtx.moveTo(gx, 0); nCtx.lineTo(gx, nodeCanvas.height); nCtx.stroke();
+  }
+  for (let gy = 0; gy < nodeCanvas.height; gy += 32) {
+    nCtx.beginPath(); nCtx.moveTo(0, gy); nCtx.lineTo(nodeCanvas.width, gy); nCtx.stroke();
+  }
+
+  const decoSquares = [
+    { x: 38, y: 34, c: "#ff3e9d" },
+    { x: 432, y: 24, c: "#19e6ff" },
+    { x: 46, y: 170, c: "#ffd447" },
+    { x: 444, y: 182, c: "#9b6dff" }
+  ];
+  decoSquares.forEach((sq, idx) => {
+    const bob = Math.sin(graphTick * 0.05 + idx) * 3;
+    nCtx.fillStyle = sq.c;
+    nCtx.fillRect(sq.x, sq.y + bob, 9, 9);
+  });
+
+  proj.edges.forEach(([aIdx, bIdx]) => {
+    const a = proj.nodes[aIdx];
+    const b = proj.nodes[bIdx];
+    nCtx.strokeStyle = "rgba(225, 238, 255, 0.72)";
+    nCtx.lineWidth = 2.5;
+    nCtx.beginPath();
+    nCtx.moveTo(a.x, a.y);
+    nCtx.lineTo(b.x, b.y);
+    nCtx.stroke();
+  });
+
+  graphPackets.forEach(pkt => {
+    pkt.t = (pkt.t + pkt.speed) % 1;
+    const edge = proj.edges[pkt.edgeIdx];
+    if (!edge) return;
+    const a = proj.nodes[edge[0]];
+    const b = proj.nodes[edge[1]];
+    const px = a.x + (b.x - a.x) * pkt.t;
+    const py = a.y + (b.y - a.y) * pkt.t;
+    nCtx.fillStyle = "#19e6ff";
+    nCtx.beginPath();
+    nCtx.arc(px, py, 4.5, 0, Math.PI * 2);
+    nCtx.fill();
+  });
+
+  proj.nodes.forEach((nd, i) => {
+    const pulse = Math.sin(graphTick * 0.07 + i) * 1.6;
+    nCtx.fillStyle = nd.color;
+    nCtx.beginPath();
+    nCtx.arc(nd.x, nd.y, nd.r + pulse, 0, Math.PI * 2);
+    nCtx.fill();
+
+    nCtx.strokeStyle = "#070c1a";
+    nCtx.lineWidth = 2.5;
+    nCtx.stroke();
+
+    nCtx.fillStyle = "#ffffff";
+    nCtx.font = "bold 9px 'Silkscreen', monospace";
+    nCtx.textAlign = "center";
+    nCtx.fillText(nd.label, nd.x, nd.y + nd.r + 13);
+  });
+
+  requestAnimationFrame(animateIdeNodeGraph);
+}
+selectIdeProject(0);
+animateIdeNodeGraph();
+
+function openCurrentQuestModal() {
+  openCaseStudyModal(PROJECTS[activeIdeIdx], "ENGINEERING PROJECT");
+}
+
+function openUiUxModal(idx) {
+  openCaseStudyModal(UIUX_PROJECTS[idx], "UI/UX CASE STUDY");
+}
+
+function openCaseStudyModal(q, categoryLabel) {
+  playBeep(700, 0.07);
+  document.getElementById("modalBadge").textContent = q.tab || q.badge;
+  document.getElementById("modalCategory").textContent = categoryLabel;
+  const heroImg = document.getElementById("modalHeroImg");
+  heroImg.src = q.img;
+  heroImg.alt = q.title;
+  document.getElementById("modalTitle").textContent = q.title;
+  document.getElementById("modalSummary").textContent = q.desc;
+  document.getElementById("modalProblem").textContent = q.problem;
+  document.getElementById("modalSolution").textContent = q.solution;
+  document.getElementById("modalImpact").textContent = q.impact;
+  document.getElementById("modalBullets").innerHTML = q.bullets.map(b => `<li>${b}</li>`).join("");
+  document.getElementById("modalTags").innerHTML = q.tags.map(t =>
+    `<span class="bg-[#161130] text-white px-2.5 py-1 border-2 border-[#161130]">${t}</span>`
+  ).join("");
+  let links = "";
+  if (q.demo) links += `<a href="${q.demo}" target="_blank" rel="noopener" class="pixel-btn bg-[#ff3e9d] text-white px-4 py-2">${q.demoLabel || "LIVE DEMO / BEHANCE ↗"}</a>`;
+  if (q.github) links += `<a href="${q.github}" target="_blank" rel="noopener" class="pixel-btn bg-[#2ef2b8] text-[#161130] px-4 py-2">GITHUB REPO ↗</a>`;
+  document.getElementById("modalLinks").innerHTML = links;
+  document.getElementById("questModal").classList.remove("hidden");
+}
+
+function closeQuestModal() {
+  document.getElementById("questModal").classList.add("hidden");
+}
+document.getElementById("questModal").addEventListener("click", e => {
+  if (e.target.id === "questModal") closeQuestModal();
+});
+
+// ============================================================================
+// 2B. UI/UX & WEB DESIGN LAB PROJECTS (Matches Resume + Behance)
+// ============================================================================
+const UIUX_PROJECTS = [
+  {
+    badge: "UX/UI + UML",
+    badgeBg: "#ffd447",
+    tagColor: "#ff3e9d",
+    subtitle: "01 • E-LEARNING PLATFORM",
+    title: "Edu+ — Online Learning & Career Platform",
+    img: "images/edu.jpg",
+    desc: "User needs analysis, Figma UX/UI design, UML system modeling, and agile deliverables management for an e-learning platform.",
+    problem: "Students lacked a unified platform combining structured online courses, progress tracking, and clear academic workflows.",
+    solution: "Conducted user needs analysis, modeled system architecture in UML, and designed a clean, accessible Figma prototype.",
+    impact: "Delivered complete UX flows, UML diagrams, and a cohesive design system showcased on Behance.",
+    bullets: [
+      "User needs analysis and persona definition for students and instructors.",
+      "End-to-end UX/UI wireframing and interactive prototyping in Figma.",
+      "UML modeling (use case & class diagrams) and structured deliverable tracking."
+    ],
+    tags: ["FIGMA", "UX/UI DESIGN", "UML MODELING", "AGILE"],
+    demo: "https://www.behance.net/gallery/238981947/EduStu-dent-Learning-Career-Platform",
+    demoLabel: "VIEW ON BEHANCE ↗",
+    btnBg: "#ff3e9d",
+    btnFg: "#ffffff"
+  },
+  {
+    badge: "FULL WEB + SQL",
+    badgeBg: "#19e6ff",
+    tagColor: "#6c47d9",
+    subtitle: "02 • REAL ESTATE PLATFORM",
+    title: "DZ Estate — Real Estate Rental Web Platform",
+    img: "images/Dri.png",
+    desc: "User requirements analysis, UX/UI design, UML modeling, SQL relational database structuring, and HTML/CSS web development.",
+    problem: "Property renters needed a transparent, structured web platform to filter listings without cluttered intermediary friction.",
+    solution: "Designed the UX/UI interface, modeled UML workflows, structured the SQL relational database, and built the front-end in HTML/CSS.",
+    impact: "End-to-end functional product bridging relational SQL data modeling with clean responsive web UI.",
+    bullets: [
+      "User needs analysis, UML system modeling, and relational SQL database schema design.",
+      "Responsive web interface development using semantic HTML and CSS.",
+      "Published full UX & visual showcase on Behance."
+    ],
+    tags: ["UX/UI", "UML", "SQL DATABASE", "HTML / CSS"],
+    demo: "https://www.behance.net/gallery/238991043/DZ-estate-Commission-Free-Property-Marketplace",
+    demoLabel: "VIEW ON BEHANCE ↗",
+    btnBg: "#ffd447",
+    btnFg: "#161130"
+  },
+  {
+    badge: "MOBILE UX",
+    badgeBg: "#2ef2b8",
+    tagColor: "#0d946e",
+    subtitle: "03 • CAMPUS & LOCAL APPS",
+    title: "UNI GUIDE & A9DILI — Mobile App Prototypes",
+    img: "images/Thumbnail.png",
+    desc: "Mobile product design duo: UNI GUIDE campus navigation companion and A9DILI local on-demand errand & task booking app.",
+    problem: "Everyday student campus navigation and local peer-to-peer errand requests lacked streamlined, intuitive mobile user journeys.",
+    solution: "Crafted mobile-first design systems, interactive Figma prototypes, and clear 3-step task flows for both applications.",
+    impact: "Two complete mobile UX case studies published on Behance with reusable component libraries.",
+    bullets: [
+      "UNI GUIDE: Campus wayfinding, timetable cards, and academic resource discovery.",
+      "A9DILI: Peer-to-peer task posting, helper profiles, and live delivery status tracking.",
+      "Tokenized Figma components built for rapid mobile handoff."
+    ],
+    tags: ["FIGMA", "MOBILE UI/UX", "DESIGN SYSTEM", "PROTOTYPING"],
+    demo: "https://www.behance.net/gallery/239023995/UNI-GUIDE",
+    demoLabel: "VIEW ON BEHANCE ↗",
+    btnBg: "#2ef2b8",
+    btnFg: "#161130"
+  }
+];
+
+function renderUiUxCards() {
+  const grid = document.getElementById("uiuxCardsGrid");
+  grid.innerHTML = UIUX_PROJECTS.map((u, idx) => `
+    <article class="pixel-box bg-white p-5 flex flex-col justify-between">
+      <div>
+        <div onclick="openUiUxModal(${idx})"
+             class="border-4 border-[#161130] mb-4 relative overflow-hidden aspect-video bg-[#f6f3ff] cursor-pointer group">
+          <img src="${u.img}"
+               alt="${u.title}"
+               onerror="this.onerror=null;this.src='https://placehold.co/800x450/ebe4ff/161130?text=UI%2FUX+PREVIEW';"
+               class="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-200" />
+          <span class="absolute top-2 right-2 text-[#161130] font-pixel-ui text-[10px] font-bold px-2 py-0.5 border-2 border-[#161130]"
+                style="background:${u.badgeBg}">${u.badge}</span>
+        </div>
+
+        <span class="font-pixel-ui text-xs font-bold" style="color:${u.tagColor}">${u.subtitle}</span>
+        <h3 class="font-pixel-title text-base sm:text-lg text-[#161130] mt-1.5 mb-2">${u.title}</h3>
+        <p class="text-lg text-[#3b3366] leading-snug mb-4">${u.desc}</p>
+      </div>
+
+      <div class="pt-3 border-t-2 border-[#161130]/15 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="openUiUxModal(${idx})"
+                class="pixel-btn bg-[#161130] text-white px-3 py-1.5 font-pixel-ui text-xs font-bold">
+          DETAILS PAGE
+        </button>
+        <a href="${u.demo}" target="_blank" rel="noopener"
+           class="pixel-btn px-3 py-1.5 font-pixel-ui text-xs font-bold"
+           style="background:${u.btnBg};color:${u.btnFg}">
+          BEHANCE ↗
+        </a>
+      </div>
+    </article>
+  `).join("");
+}
+renderUiUxCards();
+
+// ============================================================================
+// 3. CERTIFICATES & ACHIEVEMENTS (Exact 5 Credentials from Resume)
+// ============================================================================
+const CERTIFICATES = [
+  {
+    issuer: "GOOGLE (COURSERA)",
+    year: "VERIFIED",
+    icon: "📋",
+    bg: "#d9fff3",
+    img: "images/agile.png",
+    title: "Foundations of Agile Project Management",
+    desc: "Agile Scrum principles, sprint planning, backlog prioritization, Kanban workflows & iterative team delivery.",
+    idText: "ID: 344Y0J239VFB",
+    verifyUrl: "https://www.coursera.org/account/accomplishments/verify/344Y0J239VFB"
+  },
+  {
+    issuer: "IBM (COURSERA)",
+    year: "VERIFIED",
+    icon: "📊",
+    bg: "#fff4cc",
+    img: "images/ba.png",
+    title: "Introduction to Business Analysis",
+    desc: "Business process analysis, requirements elicitation, stakeholder mapping & information system diagnostics.",
+    idText: "ID: K3E60A1J0122",
+    verifyUrl: "https://www.coursera.org/account/accomplishments/verify/K3E60A1J0122"
+  },
+  {
+    issuer: "365 DATA SCIENCE",
+    year: "VERIFIED",
+    icon: "📈",
+    bg: "#dff3ff",
+    img: "images/cert1.png",
+    title: "Introduction to Data and Data Science",
+    desc: "Data analytics foundations, BI vs. Data Science workflows, statistical reasoning & data-driven decision making.",
+    idText: "365 DATA SCIENCE",
+    verifyUrl: null
+  },
+  {
+    issuer: "DATACAMP",
+    year: "VERIFIED",
+    icon: "🐍",
+    bg: "#ffe0f0",
+    img: "images/cert2.png",
+    title: "Intermediate Python",
+    desc: "Data manipulation, Matplotlib visualization, dictionaries, Pandas DataFrames, logic control & hacker statistics.",
+    idText: "DATACAMP PYTHON",
+    verifyUrl: null
+  },
+  {
+    issuer: "ALGÉRIE TÉLÉCOM & MOBILIS",
+    year: "MINISTRY OF MPT",
+    icon: "🚀",
+    bg: "#f6f3ff",
+    img: "images/77.png",
+    title: "7.77 Program — Tech Incubator",
+    desc: "Innovation & entrepreneurship incubation program backed by Algérie Télécom, Mobilis & Ministry of Post & Telecommunications.",
+    idText: "INCUBATOR PROGRAM",
+    verifyUrl: null
+  }
+];
+
+function renderCertificates() {
+  const grid = document.getElementById("certificatesGrid");
+  grid.innerHTML = CERTIFICATES.map(c => `
+    <article class="pixel-box bg-white p-5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b-2 border-[#161130]/15">
+          <span class="font-pixel-ui text-xs px-2.5 py-1 border-2 border-[#161130] font-bold" style="background:${c.bg}">
+            ${c.issuer}
+          </span>
+          <span class="font-pixel-ui text-xs font-bold text-[#473f73]">${c.year}</span>
+        </div>
+
+        <div class="border-3 border-[#161130] mb-4 overflow-hidden aspect-video bg-[#f6f3ff]">
+          <img src="${c.img}"
+               alt="${c.title}"
+               onerror="this.onerror=null;this.src='https://placehold.co/640x360/ebe4ff/161130?text=CERTIFICATE+PREVIEW';"
+               class="w-full h-full object-cover block" />
+        </div>
+
+        <div class="flex items-start gap-3 mb-2.5">
+          <div class="w-11 h-11 border-2 border-[#161130] flex items-center justify-center text-xl shrink-0" style="background:${c.bg}">
+            ${c.icon}
+          </div>
+          <h3 class="font-pixel-title text-sm sm:text-base text-[#161130] leading-snug">
+            ${c.title}
+          </h3>
+        </div>
+
+        <p class="text-lg sm:text-xl text-[#3b3366] leading-snug mb-4">
+          ${c.desc}
+        </p>
+      </div>
+
+      <div class="pt-3 border-t-2 border-[#161130]/15 flex items-center justify-between gap-2 font-pixel-ui text-xs font-bold">
+        <span class="text-[#0d946e]">${c.idText}</span>
+        ${c.verifyUrl
+          ? `<a href="${c.verifyUrl}" target="_blank" rel="noopener" class="pixel-btn bg-[#ffd447] text-[#161130] px-3 py-1.5">VERIFY ↗</a>`
+          : `<span class="bg-[#ff3e9d] text-white px-2.5 py-1 border-2 border-[#161130]">UNLOCKED ★</span>`}
+      </div>
+    </article>
+  `).join("");
+}
+renderCertificates();
+
+// ============================================================================
+// 4. CORNER CHIBI COMPANION SCROLL & INTERACTION
+// ============================================================================
+const CHIBI_MSGS = [
+  "Hii! Welcome to my pixel world! ✨",
+  "Switch tabs in the live Code IDE! 🚀",
+  "Explore my UI/UX Lab in Figma! 🎨",
+  "5 verified certificates unlocked! 🏅",
+  "Play Pixel Runner as Player 01 on my DS! 👾"
+];
+
+function cycleChibiMessage() {
+  msgIdx = (msgIdx + 1) % CHIBI_MSGS.length;
+  document.getElementById("chibiBubble").textContent = CHIBI_MSGS[msgIdx];
+  playBeep(680, 0.06);
+}
+
+const companionEl = document.getElementById("chibi-companion");
+let currentCornerSide = "left";
+let cornerSwapTimer = null;
+
+function updateCompanionCorner(side, msg) {
+  if (side === currentCornerSide) {
+    if (msg) document.getElementById("chibiBubble").textContent = msg;
+    return;
+  }
+  currentCornerSide = side;
+  clearTimeout(cornerSwapTimer);
+  companionEl.classList.add("chibi-hidden");
+  cornerSwapTimer = setTimeout(() => {
+    companionEl.classList.remove("corner-right", "corner-left");
+    companionEl.classList.add(side === "right" ? "corner-right" : "corner-left");
+    if (msg) document.getElementById("chibiBubble").textContent = msg;
+    requestAnimationFrame(() => {
+      companionEl.classList.remove("chibi-hidden");
+    });
+  }, 280);
+}
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const pose = entry.target.getAttribute("data-pose") || "wave";
+      const corner = entry.target.getAttribute("data-corner") || "left";
+      const msg = entry.target.getAttribute("data-msg");
+      currentPose = pose;
+      updateCompanionCorner(corner, msg);
+    }
+  });
+}, { threshold: 0.25 });
+
+document.querySelectorAll("section[data-msg], footer[data-msg]").forEach(s => sectionObserver.observe(s));
+
+// ============================================================================
+// 5. PLAYER 01 PIXEL RUNNER ARCADE MINI-GAME
+// ============================================================================
+const rCanvas = document.getElementById("runnerCanvas");
+const rCtx = rCanvas.getContext("2d");
+
+let runActive = false;
+let runScore = 0;
+let runHigh = 0;
+let runLives = 3;
+let runFrame = null;
+let runTick = 0;
+
+const GROUND_Y = 212;
+let amani = { x: 74, y: GROUND_Y - 38, vy: 0, jumps: 0 };
+let obstacles = [];
+let collectibles = [];
+let particles = [];
+
+function drawRunnerIdle() {
+  rCtx.fillStyle = "#15092b";
+  rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
+
+  rCtx.fillStyle = "#ffd447";
+  [[60, 34], [180, 56], [310, 28], [440, 48], [510, 32]].forEach(([sx, sy]) => rCtx.fillRect(sx, sy, 4, 4));
+
+  rCtx.fillStyle = "#331963";
+  rCtx.fillRect(0, GROUND_Y, rCanvas.width, rCanvas.height - GROUND_Y);
+  rCtx.fillStyle = "#ff3e9d";
+  rCtx.fillRect(0, GROUND_Y, rCanvas.width, 6);
+
+  rCtx.fillStyle = "#ffffff";
+  rCtx.font = "15px 'Press Start 2P', monospace";
+  rCtx.textAlign = "center";
+  rCtx.fillText("PLAYER 01: PIXEL RUNNER", rCanvas.width / 2, 102);
+
+  rCtx.fillStyle = "#2ef2b8";
+  rCtx.font = "10px 'Press Start 2P', monospace";
+  rCtx.fillText("COLLECT STARS & GEMS • DOUBLE-JUMP OVER GLITCHES", rCanvas.width / 2, 134);
+
+  rCtx.fillStyle = "#ffd447";
+  rCtx.fillText("PRESS START OR TAP CANVAS TO PLAY!", rCanvas.width / 2, 164);
+}
+drawRunnerIdle();
+
+function startRunnerGame() {
+  runActive = true;
+  runScore = 0;
+  runLives = 3;
+  runTick = 0;
+  gameMood = "win";
+  amani = { x: 74, y: GROUND_Y - 38, vy: 0, jumps: 0 };
+  obstacles = [];
+  collectibles = [];
+  particles = [];
+  updateRunnerHud();
+  document.getElementById("runStartBtn").textContent = "↻ RESTART";
+  playBeep(720, 0.08);
+  if (runFrame) cancelAnimationFrame(runFrame);
+  runnerLoop();
+}
+
+function runnerJump() {
+  if (!runActive) {
+    startRunnerGame();
+    return;
+  }
+  if (amani.jumps < 2) {
+    amani.vy = amani.jumps === 0 ? -10.5 : -9.2;
+    amani.jumps++;
+    playBeep(amani.jumps === 1 ? 520 : 780, 0.07);
+    for (let i = 0; i < 6; i++) {
+      particles.push({
+        x: amani.x + 14,
+        y: amani.y + 34,
+        vx: (Math.random() - 0.5) * 4,
+        vy: Math.random() * 2 + 1,
+        life: 16,
+        color: amani.jumps === 2 ? "#2ef2b8" : "#ffd447"
+      });
+    }
+  }
+}
+
+function updateRunnerHud() {
+  document.getElementById("runScore").textContent = runScore;
+  if (runScore > runHigh) {
+    runHigh = runScore;
+    document.getElementById("runHigh").textContent = runHigh;
+  }
+  document.getElementById("runLives").textContent = runLives > 0 ? "♥".repeat(runLives) : "0";
+}
+
+function drawRunnerChibi(x, y, frameTick) {
+  const s = 1.25;
+  const step = (Math.floor(frameTick / 6) % 2) * 2;
+  for (let r = 0; r < CHIBI_BASE.length; r++) {
+    const row = CHIBI_BASE[r];
+    for (let c = 0; c < row.length; c++) {
+      const ch = row[c];
+      const col = CHIBI_PAL[ch];
+      if (!col) continue;
+      let dy = 0;
+      if (r >= 32 && amani.jumps === 0) {
+        dy = (c < 16 ? -step : step);
+      }
+      rCtx.fillStyle = col;
+      rCtx.fillRect(x + c * s, y + r * s + dy, s, s);
+    }
+  }
+}
+
+function runnerLoop() {
+  if (!runActive) return;
+  runTick++;
+
+  // Background & twinkling stars
+  rCtx.fillStyle = "#15092b";
+  rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
+
+  rCtx.fillStyle = "#ffd447";
+  for (let i = 0; i < 8; i++) {
+    const sx = ((i * 97 - runTick * 1.2) % rCanvas.width + rCanvas.width) % rCanvas.width;
+    const sy = 24 + (i * 23) % 75;
+    rCtx.fillRect(sx, sy, 3, 3);
+  }
+
+  // Scrolling ground
+  rCtx.fillStyle = "#331963";
+  rCtx.fillRect(0, GROUND_Y, rCanvas.width, rCanvas.height - GROUND_Y);
+  rCtx.fillStyle = "#ff3e9d";
+  rCtx.fillRect(0, GROUND_Y, rCanvas.width, 6);
+
+  const speed = 4.6 + Math.min(4.2, runScore * 0.04);
+
+  // Physics
+  amani.vy += 0.56;
+  amani.y += amani.vy;
+  if (amani.y >= GROUND_Y - 40) {
+    amani.y = GROUND_Y - 40;
+    amani.vy = 0;
+    amani.jumps = 0;
+  }
+
+  // Spawn glitch obstacles
+  if (runTick % Math.max(55, 105 - Math.floor(runScore / 5)) === 0) {
+    const tall = Math.random() > 0.65;
+    obstacles.push({
+      x: rCanvas.width + 20,
+      y: tall ? GROUND_Y - 34 : GROUND_Y - 24,
+      w: 22,
+      h: tall ? 34 : 24
+    });
+  }
+
+  // Spawn stars & gems
+  if (runTick % 48 === 0) {
+    const isGem = Math.random() > 0.65;
+    collectibles.push({
+      x: rCanvas.width + 20,
+      y: GROUND_Y - 42 - Math.floor(Math.random() * 68),
+      size: 14,
+      isGem
+    });
+  }
+
+  // Update & draw obstacles
+  for (let i = obstacles.length - 1; i >= 0; i--) {
+    const ob = obstacles[i];
+    ob.x -= speed;
+
+    rCtx.fillStyle = "#ff3e9d";
+    rCtx.fillRect(ob.x, ob.y, ob.w, ob.h);
+    rCtx.fillStyle = "#19e6ff";
+    rCtx.fillRect(ob.x + 4, ob.y + 5, 5, 5);
+    rCtx.fillRect(ob.x + 13, ob.y + 5, 5, 5);
+
+    // Collision check
+    if (
+      amani.x + 8 < ob.x + ob.w &&
+      amani.x + 30 > ob.x &&
+      amani.y + 6 < ob.y + ob.h &&
+      amani.y + 38 > ob.y
+    ) {
+      obstacles.splice(i, 1);
+      runLives--;
+      gameMood = "cry";
+      renderSprites();
+      playBeep(190, 0.16);
+      updateRunnerHud();
+
+      if (runLives <= 0) {
+        runActive = false;
+        gameMood = "cry";
+        renderSprites();
+        rCtx.fillStyle = "rgba(15, 12, 36, 0.82)";
+        rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
+        rCtx.fillStyle = "#ff3e9d";
+        rCtx.font = "18px 'Press Start 2P', monospace";
+        rCtx.textAlign = "center";
+        rCtx.fillText("GAME OVER!", rCanvas.width / 2, 108);
+        rCtx.fillStyle = "#ffd447";
+        rCtx.font = "11px 'Press Start 2P', monospace";
+        rCtx.fillText("FINAL SCORE: " + runScore + " • PRESS START", rCanvas.width / 2, 142);
+        return;
+      } else {
+        setTimeout(() => {
+          if (runActive) {
+            gameMood = "cheer";
+          }
+        }, 1200);
+      }
+      continue;
+    }
+
+    if (ob.x + ob.w < 0) obstacles.splice(i, 1);
+  }
+
+  // Update & draw collectibles
+  for (let i = collectibles.length - 1; i >= 0; i--) {
+    const col = collectibles[i];
+    col.x -= speed;
+
+    rCtx.fillStyle = col.isGem ? "#2ef2b8" : "#ffd447";
+    rCtx.fillRect(col.x + 3, col.y, col.size - 6, col.size);
+    rCtx.fillRect(col.x, col.y + 3, col.size, col.size - 6);
+
+    if (
+      amani.x + 4 < col.x + col.size &&
+      amani.x + 34 > col.x &&
+      amani.y + 4 < col.y + col.size &&
+      amani.y + 38 > col.y
+    ) {
+      runScore += col.isGem ? 5 : 2;
+      gameMood = "win";
+      renderSprites();
+      playBeep(col.isGem ? 960 : 820, 0.06);
+      updateRunnerHud();
+      collectibles.splice(i, 1);
+      continue;
+    }
+
+    if (col.x + col.size < 0) collectibles.splice(i, 1);
+  }
+
+  // Update & draw particles
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const pt = particles[i];
+    pt.x += pt.vx;
+    pt.y += pt.vy;
+    pt.life--;
+    rCtx.fillStyle = pt.color;
+    rCtx.fillRect(pt.x, pt.y, 4, 4);
+    if (pt.life <= 0) particles.splice(i, 1);
+  }
+
+  // Draw player sprite
+  drawRunnerChibi(amani.x, amani.y, runTick);
+
+  runFrame = requestAnimationFrame(runnerLoop);
+}
+
+rCanvas.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  runnerJump();
+});
+
+window.addEventListener("keydown", e => {
+  if ((e.code === "Space" || e.code === "ArrowUp") && runActive) {
+    e.preventDefault();
+    runnerJump();
+  }
+});
+
+// ============================================================================
+// 6. RETRO CHIPTUNE SFX & CLIPBOARD HELPERS
+// ============================================================================
+function playBeep(freq = 520, duration = 0.07) {
+  if (!sfxEnabled) return;
+  try {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (err) {
+    // Ignore audio block errors on restricted environments
+  }
+}
+
+function toggleChiptune() {
+  sfxEnabled = !sfxEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  if (btn) btn.textContent = sfxEnabled ? "♪ SFX: ON" : "♪ SFX: OFF";
+  if (sfxEnabled) playBeep(660, 0.09);
+}
+
+function copyEmail() {
+  const email = "amaniaiss24@gmail.com";
+  const tempInput = document.createElement("input");
+  tempInput.value = email;
+  document.body.appendChild(tempInput);
+  tempInput.select();
+  try {
+    document.execCommand("copy");
+    const tag = document.getElementById("copyTag");
+    if (tag) {
+      tag.textContent = "COPIED!";
+      setTimeout(() => { tag.textContent = "COPY"; }, 1800);
+    }
+    playBeep(880, 0.08);
+  } catch (err) {
+    // Fallback ignored
+  }
+  document.body.removeChild(tempInput);
+}
+</script>
+</body>
 </html>
